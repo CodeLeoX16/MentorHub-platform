@@ -365,6 +365,9 @@ const Home = () => {
         {/* Top Mentors Section */}
         <section className="py-20 lg:py-28 bg-white border-t border-slate-200/80">
           <div className="max-w-6xl px-6 mx-auto">
+            <h2 className="mb-10 text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
+              Meet Our Mentors
+            </h2>
             <TopMentors />
           </div>
         </section>

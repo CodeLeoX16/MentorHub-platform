@@ -17,8 +17,25 @@ const signInValidation = Joi.object().keys({
   email: Joi.string().required().email().trim(),
   password: Joi.string().required(),
 });
-      
+
+const verifyOtpValidation = Joi.object().keys({
+  email: Joi.string().required().email().trim(),
+  otp: Joi.string().length(6).pattern(/^\d+$/).required(),
+});
+
+const resendOtpValidation = Joi.object().keys({
+  email: Joi.string().required().email().trim(),
+});
+
+const googleAuthValidation = Joi.object().keys({
+  credential: Joi.string().required(),
+  role: Joi.string().valid("mentor", "student").optional(),
+});
+
 module.exports = {
   signUpValidation,
   signInValidation,
+  verifyOtpValidation,
+  resendOtpValidation,
+  googleAuthValidation,
 };

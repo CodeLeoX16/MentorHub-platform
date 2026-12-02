@@ -25,10 +25,10 @@ const PageNotFound = () => {
               404
             </h1>
             <h2 className="text-xl font-bold text-slate-900 tracking-tight">
-              Oops! Page not found.
+              This Page Is Under Development
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              It looks like the page you are looking for doesn't exist or has been moved. Head back to the homepage to continue browsing.
+              We're working on this page and it will be available soon. Please check back later or return to the homepage.
             </p>
           </div>
 

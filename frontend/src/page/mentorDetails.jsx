@@ -12,7 +12,7 @@ import {
 import ServiceCardUserSide from "../components/ServiceCardUserSide";
 import Layout from "../components/Layout";
 import { BiErrorAlt } from "react-icons/bi";
-import { HiOutlineUser, HiSparkles } from "react-icons/hi2";
+import { HiSparkles } from "react-icons/hi2";
 
 const MentorDetails = () => {
   const { username } = useParams();

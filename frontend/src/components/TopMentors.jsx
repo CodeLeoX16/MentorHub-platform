@@ -2,7 +2,6 @@ import React, { useEffect, useState, useCallback } from "react";
 import MentorCard from "./MentorCard";
 import mentorAPI from "../apiManger/mentor";
 import useMentorStore from "../store/mentors";
-import { Spin } from "antd";
 
 const TopMentors = () => {
   const { setMentorsData } = useMentorStore();

@@ -1,7 +1,6 @@
 const userService = require("../services/auth.service");
 const httpStatus = require("../util/httpStatus");
 const tokenService = require("../services/token.service");
-const emailService = require("../services/email.service");
 
 const signUp = async (req, res) => {
   const { name, email, password, username, role } = req.body;
@@ -11,14 +10,38 @@ const signUp = async (req, res) => {
     email,
     password,
     username,
-    role,      
+    role,
   });
 
   user.password = undefined;
 
   return res.status(httpStatus.created).json({
-    message: "Account created successfully",
+    message: "Verification code sent to your email",
+    requiresVerification: true,
+    email: user.email,
+  });
+};
+
+const verifyOtp = async (req, res) => {
+  const { email, otp } = req.body;
+
+  const user = await userService.verifyUserOtp(email, otp);
+  const tokens = await tokenService.generateAuthTokens(user);
+  user.password = undefined;
+
+  return res.status(httpStatus.ok).json({
+    message: "Email verified successfully",
+    tokens,
     user,
+  });
+};
+
+const resendOtp = async (req, res) => {
+  const { email } = req.body;
+  await userService.resendUserOtp(email);
+
+  return res.status(httpStatus.ok).json({
+    message: "A new verification code has been sent to your email",
   });
 };
 
@@ -26,13 +49,25 @@ const signIn = async (req, res) => {
   const { email, password } = req.body;
 
   const user = await userService.loginUserWithEmailAndPassword(email, password);
-
   const tokens = await tokenService.generateAuthTokens(user);
-  // remove password from user
   user.password = undefined;
 
-  res.status(httpStatus.ok).json({
-    message: "user signed in successfully",
+  return res.status(httpStatus.ok).json({
+    message: "User signed in successfully",
+    tokens,
+    user,
+  });
+};
+
+const googleAuth = async (req, res) => {
+  const { credential, role } = req.body;
+
+  const user = await userService.loginWithGoogle(credential, role);
+  const tokens = await tokenService.generateAuthTokens(user);
+  user.password = undefined;
+
+  return res.status(httpStatus.ok).json({
+    message: "Signed in with Google successfully",
     tokens,
     user,
   });
@@ -56,4 +91,12 @@ const signOut = async (req, res) => {
   return res.status(httpStatus.ok).json({ message: "Signed out" });
 };
 
-module.exports = { signUp, signIn, refreshToken, signOut };   
+module.exports = {
+  signUp,
+  verifyOtp,
+  resendOtp,
+  signIn,
+  googleAuth,
+  refreshToken,
+  signOut,
+};

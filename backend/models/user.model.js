@@ -23,11 +23,23 @@ const userSchema = new Schema(
       unique: true,
       required: true,
       trim: true,
+      lowercase: true,
     },
     password: {
       type: Schema.Types.String,
-      required: true,
+      required: function () {
+        return this.authProvider === "local";
+      },
       select: false,
+    },
+    authProvider: {
+      type: Schema.Types.String,
+      enum: ["local", "google"],
+      default: "local",
+    },
+    googleId: {
+      type: Schema.Types.String,
+      default: null,
     },
     verified: {
       type: Schema.Types.Boolean,
@@ -36,68 +48,38 @@ const userSchema = new Schema(
     role: {
       type: Schema.Types.String,
       enum: ["mentor", "student", "admin", "analyst", "viewer"],
-      default: null, // Initially null, can be set later
+      default: null,
     },
     profile: {
-      tags: {
-        type: [Schema.Types.String],
-        default: [],
-      },
-      title: {
-        type: Schema.Types.String,
-        default: "",
-      },
-      bio: {
-        type: Schema.Types.String,
-        default: "",
-      },
-      college: {
-        type: Schema.Types.String,
-        default: "",
-      },
+      tags: { type: [Schema.Types.String], default: [] },
+      title: { type: Schema.Types.String, default: "" },
+      bio: { type: Schema.Types.String, default: "" },
+      college: { type: Schema.Types.String, default: "" },
       social: {
-        linkedin: {
-          type: Schema.Types.String,
-          default: "",
-        },
-        github: {
-          type: Schema.Types.String,
-          default: "",
-        },
-        twitter: {
-          type: Schema.Types.String,
-          default: "",
-        },
-        facebook: {
-          type: Schema.Types.String,
-          default: "",
-        },
-        instagram: {
-          type: Schema.Types.String,
-          default: "",
-        },
+        linkedin: { type: Schema.Types.String, default: "" },
+        github: { type: Schema.Types.String, default: "" },
+        twitter: { type: Schema.Types.String, default: "" },
+        facebook: { type: Schema.Types.String, default: "" },
+        instagram: { type: Schema.Types.String, default: "" },
       },
     },
   },
   { timestamps: true }
 );
 
-// Instance method to compare passwords
 userSchema.methods.isPasswordMatch = async function (password) {
+  if (!this.password) return false;
   return bcrypt.compare(password, this.password);
 };
 
-// Pre-save hook to hash password
 userSchema.pre("save", async function (next) {
-  if (this.isModified("password")) {
+  if (this.isModified("password") && this.password) {
     this.password = await bcrypt.hash(this.password, 8);
   }
   next();
 });
 
-// Index for email field
 userSchema.index({ email: 1 });
 
 const UserModel = model("User", userSchema);
 module.exports = UserModel;
-    

@@ -31,6 +31,9 @@ module.exports = {
     key_id: process.env.RAZORPAY_KEY_ID,   
     key_secret: process.env.RAZORPAY_KEY_SECRET,
   },
+  google: {
+    clientId: process.env.GOOGLE_CLIENT_ID,
+  },
   zoom: {
     accountId: process.env.ZOOM_ACCOUNT_ID,
     clientId: process.env.ZOOM_CLIENT_ID,

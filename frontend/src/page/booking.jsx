@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
-import { Card, Button, Spin } from "antd";
+import { Spin } from "antd";
 import { HiOutlineClock, HiOutlineCurrencyRupee, HiArrowLeft, HiCalendar, HiCheckCircle } from "react-icons/hi2";
 import { useNavigate, useParams } from "react-router-dom";
 import service from "../apiManger/service";

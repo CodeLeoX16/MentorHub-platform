@@ -2,6 +2,7 @@ import { HashRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import routes from "./routes";
 import ProtectedRoute from "./components/ProtectedRoute";
+import ReferEarn from "./page/referEarn";
 
 function App() {
   return (
@@ -12,24 +13,26 @@ function App() {
       />
       <HashRouter>
         <Routes>
+          <Route path="/refer-earn" element={<ReferEarn />} />
           {routes.map((route) => (
             <Route
               key={route.path}
               path={route.path}
               element={<RouteElement route={route} />}
-            ></Route>
+            />
           ))}
         </Routes>
       </HashRouter>
     </div>
-  );   
+  );
 }
 
 const RouteElement = ({ route }) => {
   return route.isProtected ? (
     <ProtectedRoute>{route.element}</ProtectedRoute>
   ) : (
-    <> {route.element}</>
+    <>{route.element}</>
   );
 };
+
 export default App;
