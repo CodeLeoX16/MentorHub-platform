@@ -1,290 +1,654 @@
-# MentorHub — Full‑Stack Mentorship Platform (Bookings • Payments • Admin Analytics)
+
+# MentorHub — Full-Stack Mentorship Platform
+
+**Bookings • Payments • Referral System • Admin Analytics**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Online-brightgreen)](https://mentorhub-platform-frontend2.onrender.com)
-[![Stars](https://img.shields.io/github/stars/CodeLeoX16/MentorHub-platform?style=social)](https://github.com/CodeLeoX16/MentorHub-platform/stargazers)
+[![Live Frontend](https://img.shields.io/badge/Live%20Frontend-Online-brightgreen)](https://mentorhub-platform-frontend2.onrender.com)
+[![Backend API](https://img.shields.io/badge/Backend%20API-Wake%20Server-blue)](https://mentorhub-platformbackend.onrender.com)
+[![GitHub Stars](https://img.shields.io/github/stars/CodeLeoX16/MentorHub-platform?style=social)](https://github.com/CodeLeoX16/MentorHub-platform/stargazers)
 
-**MentorHub** is a production-style, full-stack platform that connects mentors and mentees with **secure authentication**, **role-based access**, **Razorpay payments**, **bookings**, and **admin-grade financial analytics** (including CSV export).
+**MentorHub** is a production-style, full-stack mentorship platform that connects mentors and mentees through a seamless booking and payment experience.
+
+It provides secure authentication, role-based access control, Razorpay payment integration, referral management, automated email notifications, and an admin dashboard with financial analytics and CSV reporting.
 
 ## 🚀 Project Overview
 
-- **Live Demo:** [View Live Site](https://mentorhub-platform-frontend2.onrender.com)
-- **Technical Documentation:** [Read Project Specs (PDF)](https://drive.google.com/file/d/11MIoWRR3ekD4V28_qsQ_bKb40Lv884St/view?usp=drive_link)
+- **Live Application:** [Open MentorHub](https://mentorhub-platform-frontend2.onrender.com)
+- **Backend API:** [Wake / Ping Backend Server](https://mentorhub-platformbackend.onrender.com)
+- **Technical Documentation:** [View Project Specifications (PDF)](https://drive.google.com/file/d/11MIoWRR3ekD4V28_qsQ_bKb40Lv884St/view?usp=drive_link)
+- **GitHub Repository:** [MentorHub-platform](https://github.com/CodeLeoX16/MentorHub-platform)
 
-
----
-
-##  highlights 
-
-- **Auth & security:** JWT **access + refresh** token flow, protected routes, RBAC (`viewer`, `analyst`, `admin`)
-- **Payments:** Razorpay booking flow + payment confirmation + transaction creation
-- **Finance analytics:** transaction aggregation API + **CSV export**
-- **Admin experience:** dashboard totals + download reports
-- **Email notifications:** booking/payment confirmations using SMTP (Nodemailer)
-- **Clean project split:** `backend/` (Express API) + `frontend/` (React)
+> **Note:** The backend is hosted on Render's free tier and may spin down after inactivity. Before testing login, OTP verification, or bookings, open the Backend API link to wake the server.
 
 ---
 
-## Quick preview
+## ✨ Key Highlights
 
-### Landing
-![Hero / Landing page](https://github.com/user-attachments/assets/4e0c80ee-7b8c-48eb-bf32-8babf70491dc)
+- 🔐 **Secure Authentication:** JWT-based access and refresh token flow.
+- 👥 **Role-Based Access Control:** Separate permissions for students, mentors, viewers, analysts, and admins.
+- 💳 **Payment Integration:** Razorpay-powered booking and payment confirmation.
+- 📅 **Booking Management:** Seamless mentorship session booking workflow.
+- 🔗 **Referral System:** Shareable referral links with referral-aware student registration.
+- 📊 **Admin Analytics:** Financial summaries, transaction aggregation, and dashboard statistics.
+- 📥 **CSV Export:** Admin-only transaction and financial report downloads.
+- 📧 **Automated Emails:** OTP, booking confirmations, and meeting details.
+- 🔄 **Email Fallback:** Nodemailer SMTP with automatic Brevo HTTP API fallback when SMTP ports are blocked.
+- ☁️ **Cloud Integrations:** Optional Cloudinary uploads and Zoom meeting integration.
 
-### Mentor dashboard — Services
-![Mentor dashboard — Services](https://github.com/user-attachments/assets/b18c2d2c-f66a-4b75-9685-c6a84f21e395)
+---
 
-### Payments — UPI QR + options
-![Payment modal — UPI QR and options](https://github.com/user-attachments/assets/e5360644-b66d-44fc-9757-d5899374a40f)
+## 📸 Project Preview
 
-### Payment confirmation email
+### 1. Landing Page
 
-### mentee (student received) & mentor received
+![MentorHub Landing Page](https://github.com/user-attachments/assets/4e0c80ee-7b8c-48eb-bf32-8babf70491dc)
+
+### 2. Mentor Dashboard — Services
+
+![Mentor Dashboard Services](https://github.com/user-attachments/assets/b18c2d2c-f66a-4b75-9685-c6a84f21e395)
+
+### 3. Payment Modal — UPI QR and Payment Options
+
+![Payment Modal](https://github.com/user-attachments/assets/e5360644-b66d-44fc-9757-d5899374a40f)
+
+### 4. Payment Confirmation Emails
+
+Both the student and mentor receive automated email notifications after successful booking confirmation.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/7de24b2e-0d06-4f56-a679-648e1c96d28c" width="45%" />
-  <img src="https://github.com/user-attachments/assets/6130626f-2b0f-4f01-94f4-9899728dd7a4" width="45%" />
+  <img src="https://github.com/user-attachments/assets/7de24b2e-0d06-4f56-a679-648e1c96d28c" width="45%" alt="Student Booking Confirmation Email" />
+  <img src="https://github.com/user-attachments/assets/6130626f-2b0f-4f01-94f4-9899728dd7a4" width="45%" alt="Mentor Booking Confirmation Email" />
 </p>
 
+### 5. Admin Dashboard
 
-### Admin DashBoard
 <p align="center">
-  <img width="1896" height="912" alt="Screenshot 2026-04-02 220729" src="https://github.com/user-attachments/assets/d07e0c61-6d12-4d30-8d6a-9d8d8577bda8" />
+  <img src="https://github.com/user-attachments/assets/d07e0c61-6d12-4d30-8d6a-9d8d8577bda8" width="100%" alt="MentorHub Admin Dashboard" />
 </p>
----
-
-## Table of Contents
-
-- [Why this project](#why-this-project)
-- [Core features](#core-features)
-- [Architecture](#architecture)
-- [Tech stack](#tech-stack)
-- [Repository structure](#repository-structure)
-- [Setup & run locally](#setup--run-locally)
-- [Environment variables](#environment-variables)
-- [API overview (selected)](#api-overview-selected)
-- [Admin scripts](#admin-scripts)
-- [Security checklist (before public deploy)](#security-checklist-before-public-deploy)
-- [Testing & CI](#testing--ci)
-- [Troubleshooting](#troubleshooting)
-- [Roadmap](#roadmap)
-- [License](#license)
 
 ---
 
-## Why this project
+## 📑 Table of Contents
 
-Finding the right guidance at the right time can change everything. **MentorHub** helps students connect with experienced mentors, get clear direction, and grow with confidence.
-
-Whether you're stuck in coding, preparing for interviews, or planning your career, MentorHub makes it easy to book sessions and receive personalized support.
-
-The goal of this project is to make learning simple, accessible, and effective for everyone.
-
----
-
-## Core features
-
-- Mentor / mentee accounts
-- Profile + skills + availability
-- Booking initiation + confirmation flow
-- Razorpay payments
-- Transaction ledger (records every paid booking)
-- Admin dashboard with totals + analytics
-- CSV export (admin-only)
-- Email notifications (booking confirmation + meeting details)
-- Optional integrations: Zoom, Cloudinary uploads
+- [Why MentorHub?](#-why-mentorhub)
+- [Core Features](#-core-features)
+- [System Architecture](#-system-architecture)
+- [Technology Stack](#-technology-stack)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [Environment Variables](#-environment-variables)
+- [API Overview](#-api-overview)
+- [Admin Scripts](#-admin-scripts)
+- [Notable Files](#-notable-files)
+- [Security Considerations](#-security-considerations)
+- [Testing and CI](#-testing-and-ci)
+- [Troubleshooting](#-troubleshooting)
+- [Future Improvements](#-future-improvements)
+- [License](#-license)
 
 ---
 
-## Architecture
+## 💡 Why MentorHub?
 
-**Backend (Express + MongoDB)**
-- JWT access token for API calls
-- Refresh token rotation (secure session handling)
-- RBAC middleware for protected endpoints
-- Transactions model + aggregation endpoint for dashboard analytics
-- CSV export endpoint for admin finance reports
+Finding the right guidance at the right time can make a significant difference in someone's career.
 
-**Frontend (React)**
-- Role-aware UI (admin dashboard visibility)
-- Admin analytics view + CSV download
-- Tailwind + Ant Design components
+Students often struggle to find experienced mentors who can guide them through coding, interview preparation, technical learning, and career planning.
 
----
+**MentorHub** aims to simplify this process by providing a centralized platform where:
 
-## Tech stack
+- Students can discover mentors and book mentorship sessions.
+- Mentors can manage their profiles, services, and availability.
+- Students can securely pay for mentorship sessions.
+- Both parties receive automated booking and meeting notifications.
+- Administrators can monitor transactions and platform activity.
 
-**Frontend**
-- React (Create React App)
-- React Router
-- Ant Design + Tailwind CSS
-- Axios
-- Zustand
-- React Hook Form
-
-**Backend**
-- Node.js / Express
-- MongoDB + Mongoose
-- JWT authentication
-- Joi validation
-- Razorpay integration (payments)
-- Nodemailer (SMTP email)
-- Optional: Zoom API, Cloudinary, Multer
+The goal is to make mentorship more accessible, organized, and effective.
 
 ---
 
-## Repository structure
+## 🚀 Core Features
 
-- `backend/` — Express API, models, services, routes
-- `frontend/` — React app (Tailwind + Ant Design)
+### 🔐 Authentication and Authorization
+- Student and mentor registration.
+- OTP-based email verification.
+- Secure login using JWT authentication.
+- Access and refresh token management.
+- Protected routes and role-based authorization.
+
+### 👨‍🏫 Mentor and Student Management
+- Separate mentor and student accounts.
+- Profile and skills management.
+- Mentor services and availability.
+- Role-aware dashboard interfaces.
+
+### 📅 Booking Management
+- Booking initiation and confirmation.
+- Integrated payment workflow.
+- Booking-related email notifications.
+- Meeting details shared through confirmation emails.
+
+### 💳 Payment Integration
+- Razorpay payment gateway integration.
+- UPI QR and payment options.
+- Payment confirmation workflow.
+- Transaction records for successful bookings.
+
+### 🔗 Referral System
+- Dedicated Refer & Earn page.
+- Unique shareable referral links.
+- Referral-aware student registration.
+- HashRouter-compatible referral URLs.
+
+Example:
+
+```text
+/#/refer-earn
+/#/signup/student?ref=REFERRAL_CODE
+```
+
+### 📊 Admin Dashboard and Financial Analytics
+- Admin-only dashboard access.
+- Transaction summary and aggregation.
+- Financial statistics and dashboard totals.
+- CSV export for financial reports.
+- Role-based access to reporting endpoints.
+
+### 📧 Automated Email Notifications
+- OTP verification emails.
+- Student booking confirmation emails.
+- Mentor booking notification emails.
+- SMTP delivery using Nodemailer.
+- Automatic Brevo HTTP API fallback when SMTP ports are blocked in production.
+
+### ☁️ Additional Integrations
+- Cloudinary for media uploads.
+- Zoom API for meeting integration.
+- Multer for file handling.
 
 ---
 
-## Setup & run locally
+## 🏗️ System Architecture
+
+MentorHub follows a client-server architecture with separate frontend and backend applications.
+
+### Frontend — React
+- React-based user interface.
+- React Router with HashRouter.
+- Axios for API communication.
+- Zustand for state management.
+- React Hook Form for form handling.
+- Ant Design and Tailwind CSS for UI components.
+- Role-aware navigation and dashboard rendering.
+
+### Backend — Node.js and Express
+- RESTful API architecture.
+- Express.js route and controller structure.
+- MongoDB with Mongoose.
+- JWT access and refresh token handling.
+- RBAC middleware for protected resources.
+- Joi for request validation.
+- Razorpay payment integration.
+- Nodemailer SMTP and Brevo HTTP API fallback.
+- Transaction aggregation and CSV export services.
+
+### Payment and Booking Workflow
+
+```text
+Student
+   |
+   v
+Select Mentor / Service
+   |
+   v
+Initiate Booking
+   |
+   v
+Razorpay Payment
+   |
+   v
+Payment Confirmation
+   |
+   v
+Create Transaction Record
+   |
+   v
+Send Email Notifications
+   |
+   v
+Booking Confirmation
+```
+
+### Admin Analytics Workflow
+
+```text
+Admin Login
+    |
+    v
+Role Verification (RBAC)
+    |
+    v
+Admin Dashboard
+    |
+    v
+Transaction Summary API
+    |
+    v
+MongoDB Aggregation
+    |
+    v
+Financial Analytics
+    |
+    v
+CSV Report Export
+```
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend
+
+| Technology | Purpose |
+|---|---|
+| React | UI development |
+| React Router | Routing and HashRouter |
+| Ant Design | UI components |
+| Tailwind CSS | Styling |
+| Axios | HTTP requests |
+| Zustand | State management |
+| React Hook Form | Form management |
+
+### Backend
+
+| Technology | Purpose |
+|---|---|
+| Node.js | JavaScript runtime |
+| Express.js | Backend framework |
+| MongoDB | Database |
+| Mongoose | ODM |
+| JWT | Authentication |
+| Joi | Request validation |
+| Razorpay | Payment gateway |
+| Nodemailer | Email notifications |
+| Brevo API | Email fallback |
+| Multer | File uploads |
+| Cloudinary | Cloud media storage |
+| Zoom API | Meeting integration |
+
+### Development and Deployment
+
+- Git and GitHub
+- npm
+- Render
+- MongoDB Atlas
+- REST APIs
+
+---
+
+## 📁 Project Structure
+
+```text
+MentorHub-platform/
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middlewares/
+│   ├── models/
+│   ├── routes/
+│   │   └── v1/
+│   │       └── transaction.route.js
+│   │
+│   ├── scripts/
+│   │   ├── seedAdmin.js
+│   │   └── setUserRole.js
+│   │
+│   ├── services/
+│   │   └── email.service.js
+│   │
+│   ├── template/
+│   │   ├── confirmation.ejs
+│   │   ├── confirmation_mentor.ejs
+│   │   └── otp.ejs
+│   │
+│   ├── .env.example
+│   └── package.json
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── page/
+│   │   │   └── dashboard/
+│   │   │       └── admin.jsx
+│   │   ├── routes/
+│   │   ├── store/
+│   │   └── App.js
+│   │
+│   └── package.json
+│
+├── LICENSE
+└── README.md
+```
+
+---
+
+## ⚙️ Getting Started
+
+Follow these steps to run MentorHub locally.
 
 ### Prerequisites
+
+Make sure you have installed:
+
 - Node.js >= 16
 - npm
-- MongoDB (Atlas recommended)
+- MongoDB or MongoDB Atlas account
+- Git
 
-### 1) Backend
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/CodeLeoX16/MentorHub-platform.git
+
+cd MentorHub-platform
+```
+
+### 2. Backend Setup
+
 ```bash
 cd backend
-npm install
 
+npm install
+```
+
+Create your environment file:
+
+```bash
 cp .env.example .env
-# Fill values inside backend/.env (do NOT commit real secrets)
 ```
 
-### 2) Frontend
-```bash
-cd frontend
-npm install
+Configure the required environment variables inside `backend/.env`.
 
-# Set frontend env in your host or create a local .env if you use it
-# Example: REACT_APP_BASE_URL, REACT_APP_RAZORPAY_KEY_ID
-```
+Start the backend:
 
-### Run (development)
 ```bash
-# Backend
-cd backend
 npm run dev
+```
 
-# Frontend (new terminal)
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
 cd frontend
+
+npm install
+```
+
+Configure the frontend environment variables in your local environment file if required.
+
+Example:
+
+```env
+REACT_APP_BASE_URL=http://localhost:5000
+REACT_APP_RAZORPAY_KEY_ID=your_razorpay_key_id
+```
+
+Start the frontend:
+
+```bash
 npm start
 ```
 
----
+### 4. Open the Application
 
-## Environment variables
+```text
+Frontend: http://localhost:3000
+Backend:  http://localhost:5000
+```
 
-### Backend (`backend/.env`)
-- `PORT`
-- `DB_URL`
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `EMAIL_FROM`
-- `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`
-- `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `JWT_VERIFICATION_SECRET`
-- `JWT_ACCESS_EXPIRATION_MINUTES`, `JWT_REFRESH_EXPIRATION_DAYS`
-- Optional:
-  - `CLOUDINARY_*`
-  - `ZOOM_CLIENT_ID`, `ZOOM_CLIENT_SECRET`
-
-### Frontend (host env)
-- `REACT_APP_BASE_URL`
-- `REACT_APP_RAZORPAY_KEY_ID`
-
-**Important:** Don’t commit `.env` files. Use the `.env.example` templates.
+**Note:** Replace the local ports with the values configured in your application.
 
 ---
 
-## API overview (selected)
+## 🔑 Environment Variables
 
-### Auth
-- `POST /v1/auth/signup` — create user (default roles: `mentor`, `student`)
-- `POST /v1/auth/signin` — returns `{ user, tokens }`
-- `POST /v1/auth/refresh-token` — rotate refresh token and issue new tokens
+Never commit actual `.env` files or expose API secrets in your repository.
 
-### Transactions & reporting
-- `GET /v1/transaction/summary` — aggregated totals (role-protected)
-- `GET /v1/transaction/export` — CSV export (**admin-only**)
+### Backend Environment Variables
 
-### Bookings
-- `POST /v1/booking/initiate` — initiate booking + payment
-- `POST /v1/booking/confirm` — confirm payment + create transaction + email notification
+Create `backend/.env`:
+
+```env
+PORT=5000
+
+# Database
+DB_URL=your_mongodb_connection_string
+
+# Email - SMTP
+SMTP_HOST=your_smtp_host
+SMTP_PORT=your_smtp_port
+SMTP_USERNAME=your_smtp_username
+SMTP_PASSWORD=your_smtp_password
+EMAIL_FROM=your_sender_email
+
+# Brevo HTTP API Fallback
+BREVO_API_KEY=your_brevo_api_key
+BREVO_SENDER_EMAIL=your_verified_sender_email
+BREVO_SENDER_NAME=MentorHub
+
+# Razorpay
+RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_key_secret
+
+# JWT Authentication
+JWT_ACCESS_SECRET=your_access_secret
+JWT_REFRESH_SECRET=your_refresh_secret
+JWT_VERIFICATION_SECRET=your_verification_secret
+
+JWT_ACCESS_EXPIRATION_MINUTES=your_access_expiration
+JWT_REFRESH_EXPIRATION_DAYS=your_refresh_expiration
+
+# Optional: Cloudinary
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+
+# Optional: Zoom
+ZOOM_CLIENT_ID=your_zoom_client_id
+ZOOM_CLIENT_SECRET=your_zoom_client_secret
+```
+
+### Frontend Environment Variables
+
+Create `frontend/.env` if required:
+
+```env
+REACT_APP_BASE_URL=http://localhost:5000
+REACT_APP_RAZORPAY_KEY_ID=your_razorpay_key_id
+```
+
+For production, configure the frontend base URL and Razorpay public key in your hosting provider's environment settings.
 
 ---
 
-## Admin scripts
+## 🔌 API Overview
 
-- Seed an admin:
+The following are selected API endpoints.
+
+### Authentication APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/v1/auth/signup` | Register a new user |
+| POST | `/v1/auth/signin` | Authenticate a user |
+| POST | `/v1/auth/refresh-token` | Rotate refresh token |
+
+### Transaction and Reporting APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/v1/transaction/summary` | Retrieve transaction analytics |
+| GET | `/v1/transaction/export` | Export financial reports as CSV |
+
+**Authorization:** Transaction reporting endpoints are role-protected. CSV export is admin-only.
+
+### Booking APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/v1/booking/initiate` | Initiate booking and payment |
+| POST | `/v1/booking/confirm` | Confirm payment and create transaction |
+
+**Note:** API paths are relative to the configured backend base URL. Authentication, authorization, and request validation apply according to the respective endpoint.
+
+---
+
+## 👑 Admin Scripts
+
+MentorHub includes scripts for administrative account management.
+
+### 1. Seed an Admin Account
+
 ```bash
 cd backend
+
 npm run seed-admin
 ```
 
-- Promote an existing user:
+### 2. Promote an Existing User to Admin
+
 ```bash
 cd backend
+
 node scripts/setUserRole.js <email> admin
 ```
 
 Example:
+
 ```bash
-cd backend
-node scripts/setUserRole.js bhuniasomnath2003@gmail.com admin
+node scripts/setUserRole.js your-email@example.com admin
 ```
 
----
-
-## Notable files (for quick code review)
-
-- `backend/.env.example` — required env variables (no secrets)
-- `backend/scripts/seedAdmin.js` — admin seed script
-- `backend/scripts/setUserRole.js` — promote user role
-- `backend/routes/v1/transaction.route.js` — transaction endpoints (summary + export)
-- `frontend/src/page/dashboard/admin.jsx` — admin dashboard UI
+**Security Note:** Only authorized administrators should be able to execute role-management operations.
 
 ---
 
-## Security checklist (before public deploy)
+## 📌 Notable Files
 
-- Rotate keys if secrets were ever committed. If `.env` was committed, remove from git history (BFG / `git filter-repo`).
-- Use host environment variables UI (Render/Netlify/Heroku) for secrets.
-- Add/enable:
-  - `helmet`
-  - `express-rate-limit`
-  - strict CORS allowlist
-- Use a transactional SMTP provider (SendGrid/Mailgun) or Gmail app password for production.
-- Add logging (winston/pino) + monitoring if needed.
-
----
-
-## Testing & CI
-
-- Add unit tests for services/controllers (Jest or Mocha)
-- Add GitHub Actions workflow to run lint + tests on every PR
+| File | Description |
+|---|---|
+| `backend/.env.example` | Environment variable template |
+| `backend/services/email.service.js` | SMTP and Brevo email fallback service |
+| `backend/scripts/seedAdmin.js` | Admin account seeding |
+| `backend/scripts/setUserRole.js` | User role management |
+| `backend/routes/v1/transaction.route.js` | Transaction reporting endpoints |
+| `frontend/src/page/dashboard/admin.jsx` | Admin dashboard interface |
 
 ---
 
-## Troubleshooting
+## 🔒 Security Considerations
 
-- **Emails not sent after deploy:** verify SMTP env vars + provider restrictions
-- **Payments failing:** ensure Razorpay keys exist in both backend and frontend env
-- **Admin UI not visible:** ensure `user.role === "admin"` after sign-in; clear `sessionStorage` and retry
+Before deploying the application publicly, consider the following security practices:
+
+- Never commit `.env` files or expose API secrets.
+- Rotate credentials immediately if they have been exposed.
+- Use environment variables provided by your hosting platform.
+- Implement strict CORS origin allowlisting.
+- Use Helmet for HTTP security headers.
+- Apply rate limiting using `express-rate-limit`.
+- Validate incoming requests using Joi.
+- Protect sensitive routes using authentication and RBAC middleware.
+- Keep access and refresh token secrets secure.
+- Verify payment confirmations on the backend.
+- Restrict administrative operations to authorized users.
+- Use secure session and token-handling practices.
+
+If secrets were previously committed, rotate them and remove them from Git history using tools such as BFG Repo-Cleaner or `git filter-repo`.
 
 ---
 
-## Roadmap
+## 🧪 Testing and CI
 
-- OpenAPI / Swagger docs
-- Unit + integration tests + CI
-- Audit logs + soft delete
-- CSV import for bulk uploads
-- Better scheduling UX + Zoom deep links
+Planned engineering improvements:
+
+- Unit tests for services and controllers.
+- Integration tests for authentication and booking workflows.
+- Payment workflow testing.
+- API validation and authorization tests.
+- GitHub Actions for automated linting and testing.
+- Continuous integration for pull requests.
 
 ---
 
-## License
+## 🐛 Troubleshooting
 
-MIT — see [LICENSE](./LICENSE).
+| Issue | Possible Solution |
+|---|---|
+| Backend is sleeping | Open the Backend API URL to wake the Render service |
+| Login or OTP fails | Verify backend availability and email environment variables |
+| Emails are not sent | Check SMTP credentials and Brevo API fallback configuration |
+| Referral links return 404 | Use HashRouter-compatible `/#/` URLs |
+| Payment fails | Verify Razorpay keys and backend payment configuration |
+| Admin dashboard is not visible | Verify the authenticated user's role and refresh the session |
+| First request takes too long | Wait for the Render free-tier backend to start |
+
+### Important Production URLs
+
+- **Frontend:** https://mentorhub-platform-frontend2.onrender.com
+- **Backend:** https://mentorhub-platformbackend.onrender.com
+
+---
+
+## 🗺️ Future Improvements
+
+- [ ] OpenAPI / Swagger API documentation.
+- [ ] Unit and integration testing.
+- [ ] GitHub Actions CI/CD pipeline.
+- [ ] Audit logs and soft-delete functionality.
+- [ ] Bulk CSV import.
+- [ ] Improved mentor scheduling experience.
+- [ ] Enhanced Zoom meeting integration.
+- [ ] Additional analytics and reporting capabilities.
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions, and feedback are welcome!
+
+If you would like to improve MentorHub:
+
+1. Fork the repository.
+2. Create a new feature branch.
+3. Commit your changes.
+4. Push your branch.
+5. Open a Pull Request.
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](./LICENSE).
+
+---
+
+## 👨‍💻 Developer
+
+**Somnath Bhunia**
+
+B.Tech — Computer Science and Engineering (Data Science)
+
+- GitHub: [@CodeLeoX16](https://github.com/CodeLeoX16)
+- Portfolio: [Visit Portfolio](https://codeleox16somnath.netlify.app)
+- Project: [MentorHub](https://github.com/CodeLeoX16/MentorHub-platform)
+
+---
+
+<p align="center">
+  <b>Built with ❤️ to make mentorship more accessible.</b>
+  <br />
+  <i>Learn • Connect • Grow</i>
+</p>
