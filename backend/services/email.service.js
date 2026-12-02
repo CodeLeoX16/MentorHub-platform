@@ -39,53 +39,58 @@ const sendWithTimeout = (promise, ms) =>
     ),
   ]);
 
-const sendViaMailtrapApi = async (to, subject, html) => {
-  const token = process.env.MAILTRAP_API_TOKEN?.trim();
-  if (!token) {
+const sendViaBrevoApi = async (to, subject, html) => {
+  const apiKey = process.env.BREVO_API_KEY?.trim();
+  if (!apiKey) {
     throw new Error(
-      "SMTP failed and MAILTRAP_API_TOKEN is missing for fallback"
+      "SMTP failed and BREVO_API_KEY is missing for fallback"
     );
   }
 
-  const inboxId = process.env.MAILTRAP_INBOX_ID
-    ? String(process.env.MAILTRAP_INBOX_ID).trim()
-    : "";
+  const senderEmail = (
+    process.env.BREVO_SENDER_EMAIL ||
+    process.env.EMAIL_FROM ||
+    ""
+  ).trim();
 
-  const endpoint = inboxId
-    ? `https://sandbox.api.mailtrap.io/api/send/${inboxId}`
-    : "https://send.api.mailtrap.io/api/send";
+  if (!senderEmail) {
+    throw new Error(
+      "BREVO_SENDER_EMAIL (or EMAIL_FROM) is missing for Brevo fallback"
+    );
+  }
 
-  const sender = {
-    email: process.env.MAILTRAP_SENDER_EMAIL || "MentorHub@demomailtrap.co",
-    name: process.env.MAILTRAP_SENDER_NAME || "MentorHub",
-  };
+  const senderName = (process.env.BREVO_SENDER_NAME || "MentorHub").trim();
 
-  const response = await fetch(endpoint, {
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${token}`,
+      "api-key": apiKey,
       "Content-Type": "application/json",
+      Accept: "application/json",
     },
     body: JSON.stringify({
-      from: sender,
+      sender: {
+        name: senderName,
+        email: senderEmail,
+      },
       to: [{ email: to }],
       subject,
-      html,
+      htmlContent: html,
     }),
   });
 
   if (!response.ok) {
     const errorBody = await response.text();
-    throw new Error(`Mailtrap HTTP ${response.status}: ${errorBody}`);
+    throw new Error(`Brevo HTTP ${response.status}: ${errorBody}`);
   }
 
-  return { success: true, provider: "mailtrap" };
+  return { success: true, provider: "brevo" };
 };
 
 const sendEmail = async (to, subject, html) => {
   const { config: smtpConfig, sender: smtpSender, isConfigured } = getSmtpConfig();
 
-  // 1. Primary: Use SMTP (succeeds in local development)
+  // 1. Primary: Use SMTP (runs in local development)
   if (isConfigured) {
     try {
       if (!smtpTransport) {
@@ -104,18 +109,17 @@ const sendEmail = async (to, subject, html) => {
 
       return { success: true, provider: "smtp" };
     } catch (smtpError) {
-      // Reset cached transport in case the socket hung on Render
       smtpTransport = null;
       console.warn(
-        "SMTP delivery failed, switching to Mailtrap HTTP API:",
+        "SMTP delivery failed, switching to Brevo HTTP API:",
         smtpError && smtpError.message ? smtpError.message : smtpError
       );
     }
   }
 
-  // 2. Fallback: Use Mailtrap HTTP API (runs in deployed Render environment when SMTP is blocked)
+  // 2. Fallback: Use Brevo HTTP API (runs in deployed Render environment when SMTP fails)
   try {
-    return await sendViaMailtrapApi(to, subject, html);
+    return await sendViaBrevoApi(to, subject, html);
   } catch (error) {
     console.error("Email delivery error:", error && error.stack ? error.stack : error);
     return {
