@@ -1,3 +1,6 @@
+// Purpose: Defines Joi request-validation rules for User validation.
+// Flow: Exports schemas used by route middleware before requests reach controllers.
+
 const Joi = require("joi");
 
 const updateUserProfileValidation = Joi.object({

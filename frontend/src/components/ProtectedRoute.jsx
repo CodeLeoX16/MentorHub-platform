@@ -1,3 +1,6 @@
+// Purpose: Renders the reusable React Protected Route interface.
+// Flow: Receives props or store state, handles interactions, renders JSX, and exports the component.
+
 import React from "react";
 import useUserStore from "../store/user";
 import { Navigate } from "react-router-dom";

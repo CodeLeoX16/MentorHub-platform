@@ -1,3 +1,6 @@
+// Purpose: Defines Joi request-validation rules for Availability validation.
+// Flow: Exports schemas used by route middleware before requests reach controllers.
+
 const Joi = require("joi");
 
 const timeSlotSchema = Joi.object({

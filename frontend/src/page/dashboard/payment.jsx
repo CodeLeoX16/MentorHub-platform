@@ -1,3 +1,6 @@
+// Purpose: Renders the React Payment page.
+// Flow: Loads state or API data, handles interactions, renders JSX, and exports the page.
+
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Table, Button, Spin, Tag, Tooltip } from "antd";
 import { MdOutlineCurrencyRupee } from "react-icons/md";

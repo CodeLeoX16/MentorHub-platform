@@ -1,3 +1,6 @@
+// Purpose: Defines frontend API calls for Index.
+// Flow: Builds requests with the shared Axios instance and exports functions used by React code.
+
 import axios from "axios"; // Import axios for making HTTP requests
 
 import toast from "react-hot-toast"; // Import toast for displaying notifications

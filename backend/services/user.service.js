@@ -1,3 +1,6 @@
+// Purpose: Contains User service business logic kept separate from HTTP routing.
+// Flow: Uses models or integrations, performs the operation, and returns a result or throws an application error.
+
 const UserModel = require("../models/user.model");
 
 const getUserById = async (id) => {

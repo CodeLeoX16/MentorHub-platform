@@ -1,3 +1,6 @@
+// Purpose: Renders the React Bookings page.
+// Flow: Loads state or API data, handles interactions, renders JSX, and exports the page.
+
 import React, { useEffect, useState, useCallback } from "react";
 import { Table, Button, Spin } from "antd";
 import moment from "moment";

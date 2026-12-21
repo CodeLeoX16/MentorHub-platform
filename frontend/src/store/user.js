@@ -1,3 +1,6 @@
+// Purpose: Maintains shared frontend state for User.
+// Flow: Defines state and actions, then exports the hook used by React components.
+
 import { create } from "zustand";
 import { createJSONStorage, devtools, persist } from "zustand/middleware";
 import { USER_STORE_PERSIST } from "../const";

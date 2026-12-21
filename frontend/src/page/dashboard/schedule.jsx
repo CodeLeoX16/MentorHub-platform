@@ -1,3 +1,6 @@
+// Purpose: Renders the React Schedule page.
+// Flow: Loads state or API data, handles interactions, renders JSX, and exports the page.
+
 import React, { useState, useEffect, useCallback } from "react";
 import { Card, Button, TimePicker, message, Divider, Tag, DatePicker } from "antd";
 import moment from "moment";

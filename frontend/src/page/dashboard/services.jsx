@@ -1,3 +1,6 @@
+// Purpose: Renders the React Services page.
+// Flow: Loads state or API data, handles interactions, renders JSX, and exports the page.
+
 import React, { useEffect, useState } from "react";
 import Dashboard from "./dashboard";
 import ServiceCard from "../../components/ServiceCard";

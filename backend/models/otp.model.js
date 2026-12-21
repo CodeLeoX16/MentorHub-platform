@@ -1,3 +1,6 @@
+// Purpose: Defines the Mongoose document schema for Otp model.
+// Flow: Declares fields and behavior, creates the model, and exports it for database queries.
+
 const { Schema, model } = require("mongoose");
 
 const otpSchema = new Schema({

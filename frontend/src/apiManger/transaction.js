@@ -1,3 +1,6 @@
+// Purpose: Defines frontend API calls for Transaction.
+// Flow: Builds requests with the shared Axios instance and exports functions used by React code.
+
 import AxiosInstances from ".";
 import { BASE_URL } from "../const/env.const";
 import { getToken } from "../helper";

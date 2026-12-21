@@ -1,3 +1,6 @@
+// Purpose: Renders the reusable React Footer interface.
+// Flow: Receives props or store state, handles interactions, renders JSX, and exports the component.
+
 import React from "react";
 import { NavLink } from "react-router-dom";
 import logo from "../assets/logo-no-background.png";

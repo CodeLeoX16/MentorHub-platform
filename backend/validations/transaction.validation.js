@@ -1,3 +1,6 @@
+// Purpose: Defines Joi request-validation rules for Transaction validation.
+// Flow: Exports schemas used by route middleware before requests reach controllers.
+
 const Joi = require("joi");
 
 const createTransactionSchema = Joi.object({

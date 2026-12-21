@@ -1,3 +1,6 @@
+// Purpose: Renders the React Index page.
+// Flow: Loads state or API data, handles interactions, renders JSX, and exports the page.
+
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import heroVideo from "../assets/hero.mp4";

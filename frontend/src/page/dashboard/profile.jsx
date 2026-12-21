@@ -1,3 +1,6 @@
+// Purpose: Renders the React Profile page.
+// Flow: Loads state or API data, handles interactions, renders JSX, and exports the page.
+
 import React, { useRef, useState } from "react";
 import { Button, Avatar, Input, Modal, Form, Spin, message } from "antd";
 import { useNavigate } from "react-router-dom";

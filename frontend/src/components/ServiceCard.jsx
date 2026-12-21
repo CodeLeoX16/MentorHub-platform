@@ -1,3 +1,6 @@
+// Purpose: Renders the reusable React Service Card interface.
+// Flow: Receives props or store state, handles interactions, renders JSX, and exports the component.
+
 import React from "react";
 import { FaPhone, FaEdit } from "react-icons/fa";
 

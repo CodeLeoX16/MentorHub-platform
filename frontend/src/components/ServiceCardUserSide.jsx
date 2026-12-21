@@ -1,3 +1,6 @@
+// Purpose: Renders the reusable React Service Card User Side interface.
+// Flow: Receives props or store state, handles interactions, renders JSX, and exports the component.
+
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { HiOutlineVideoCamera, HiCurrencyRupee, HiArrowRight } from "react-icons/hi2";

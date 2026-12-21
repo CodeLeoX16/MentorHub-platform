@@ -1,3 +1,6 @@
+// Purpose: Renders the reusable React Google Auth Button interface.
+// Flow: Receives props or store state, handles interactions, renders JSX, and exports the component.
+
 import React from "react";
 import { GoogleLogin } from "@react-oauth/google";
 import { useNavigate } from "react-router-dom";

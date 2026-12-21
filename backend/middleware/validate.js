@@ -1,3 +1,6 @@
+// Purpose: Provides Express middleware for Validate.
+// Flow: Runs between request and response, calls next on success, or forwards an error.
+
 const Joi = require("joi");
 
 const httpStatus = require("../util/httpStatus");

@@ -1,3 +1,6 @@
+// Purpose: Is an entry or export module.
+// Flow: Initializes or collects modules and is loaded by the parent application.
+
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { GoogleOAuthProvider } from "@react-oauth/google";

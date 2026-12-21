@@ -1,3 +1,6 @@
+// Purpose: Renders the reusable React Checkout interface.
+// Flow: Receives props or store state, handles interactions, renders JSX, and exports the component.
+
 import { RAZORPAY_KEY_ID } from "../const/env.const";
 
 /**

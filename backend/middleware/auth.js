@@ -1,3 +1,6 @@
+// Purpose: Provides Express middleware for Auth.
+// Flow: Runs between request and response, calls next on success, or forwards an error.
+
 const jwt = require("jsonwebtoken");
 const { getUserById } = require("../services/user.service");
 const ApiError = require("../helper/apiError");

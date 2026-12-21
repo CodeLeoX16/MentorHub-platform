@@ -1,3 +1,6 @@
+// Purpose: Renders the reusable React Nav interface.
+// Flow: Receives props or store state, handles interactions, renders JSX, and exports the component.
+
 import { NavLink, useNavigate } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import { FaUser } from "react-icons/fa";

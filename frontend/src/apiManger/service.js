@@ -1,3 +1,6 @@
+// Purpose: Defines frontend API calls for Service.
+// Flow: Builds requests with the shared Axios instance and exports functions used by React code.
+
 import AxiosInstances from ".";
 
 const createService = async (data) => {

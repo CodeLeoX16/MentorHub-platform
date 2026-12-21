@@ -1,3 +1,6 @@
+// Purpose: Renders the reusable React Top Mentors interface.
+// Flow: Receives props or store state, handles interactions, renders JSX, and exports the component.
+
 import React, { useEffect, useState, useCallback } from "react";
 import MentorCard from "./MentorCard";
 import mentorAPI from "../apiManger/mentor";

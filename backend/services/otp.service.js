@@ -1,3 +1,6 @@
+// Purpose: Contains Otp service business logic kept separate from HTTP routing.
+// Flow: Uses models or integrations, performs the operation, and returns a result or throws an application error.
+
 const crypto = require("crypto");
 const OtpModel = require("../models/otp.model");
 const emailService = require("./email.service");

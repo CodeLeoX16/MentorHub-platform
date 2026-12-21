@@ -1,3 +1,6 @@
+// Purpose: Provides Express middleware for Error.
+// Flow: Runs between request and response, calls next on success, or forwards an error.
+
 const config = require("../config");
 const ApiError = require("../helper/apiError");
 const httpStatus = require("../util/httpStatus");

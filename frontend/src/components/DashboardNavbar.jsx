@@ -1,3 +1,6 @@
+// Purpose: Renders the reusable React Dashboard Navbar interface.
+// Flow: Receives props or store state, handles interactions, renders JSX, and exports the component.
+
 import React from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { removeToken } from "../helper";

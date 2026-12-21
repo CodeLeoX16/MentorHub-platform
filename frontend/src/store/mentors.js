@@ -1,3 +1,6 @@
+// Purpose: Maintains shared frontend state for Mentors.
+// Flow: Defines state and actions, then exports the hook used by React components.
+
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 

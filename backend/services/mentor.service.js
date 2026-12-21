@@ -1,3 +1,6 @@
+// Purpose: Contains Mentor service business logic kept separate from HTTP routing.
+// Flow: Uses models or integrations, performs the operation, and returns a result or throws an application error.
+
 const ServiceModel = require("../models/service.model");
 const UserModel = require("../models/user.model");
 

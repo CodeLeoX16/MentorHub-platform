@@ -1,3 +1,6 @@
+// Purpose: Defines the Admin route HTTP routes and maps them to validation/controller modules.
+// Flow: Imports route dependencies, registers endpoints, and exports the router or route table.
+
 const express = require('express');
 const asyncHandler = require('../../helper/asyncHandler');
 const adminController = require('../../controllers/admin.controller');

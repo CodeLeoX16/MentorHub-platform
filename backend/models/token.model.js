@@ -1,3 +1,6 @@
+// Purpose: Defines the Mongoose document schema for Token model.
+// Flow: Declares fields and behavior, creates the model, and exports it for database queries.
+
 const mongoose = require("mongoose");
 
 const tokenSchema = new mongoose.Schema(

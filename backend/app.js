@@ -1,3 +1,6 @@
+// Purpose: Is the root React application component.
+// Flow: Configures providers, routing, and protected or public route rendering.
+
 const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");

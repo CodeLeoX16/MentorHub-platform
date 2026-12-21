@@ -1,3 +1,6 @@
+// Purpose: Contains Auth service business logic kept separate from HTTP routing.
+// Flow: Uses models or integrations, performs the operation, and returns a result or throws an application error.
+
 const crypto = require("crypto");
 const { OAuth2Client } = require("google-auth-library");
 const UserModel = require("../models/user.model");

@@ -1,3 +1,6 @@
+// Purpose: Renders the React Page Not Found page.
+// Flow: Loads state or API data, handles interactions, renders JSX, and exports the page.
+
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";

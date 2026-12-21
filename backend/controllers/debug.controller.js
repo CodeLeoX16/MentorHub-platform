@@ -1,3 +1,6 @@
+// Purpose: Handles Debug controller HTTP requests and coordinates services or models.
+// Flow: Reads request input, calls business logic, and sends a response or forwards errors.
+
 const emailService = require("../services/email.service");
 const httpStatus = require("../util/httpStatus");
 

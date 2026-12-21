@@ -1,3 +1,6 @@
+// Purpose: Renders the React Success Page page.
+// Flow: Loads state or API data, handles interactions, renders JSX, and exports the page.
+
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";

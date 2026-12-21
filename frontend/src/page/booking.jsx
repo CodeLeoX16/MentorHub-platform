@@ -1,3 +1,6 @@
+// Purpose: Renders the React Booking page.
+// Flow: Loads state or API data, handles interactions, renders JSX, and exports the page.
+
 import React, { useEffect, useState, useCallback } from "react";
 import { Spin } from "antd";
 import { HiOutlineClock, HiOutlineCurrencyRupee, HiArrowLeft, HiCalendar, HiCheckCircle } from "react-icons/hi2";

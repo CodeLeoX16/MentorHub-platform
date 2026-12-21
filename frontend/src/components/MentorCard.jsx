@@ -1,3 +1,6 @@
+// Purpose: Renders the reusable React Mentor Card interface.
+// Flow: Receives props or store state, handles interactions, renders JSX, and exports the component.
+
 import React from "react";
 import { FaUniversity } from "react-icons/fa";
 import { HiOutlineArrowUpRight } from "react-icons/hi2";

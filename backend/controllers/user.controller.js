@@ -1,3 +1,6 @@
+// Purpose: Handles User controller HTTP requests and coordinates services or models.
+// Flow: Reads request input, calls business logic, and sends a response or forwards errors.
+
 const cloudinary = require("cloudinary").v2;
 const config = require("../config");
 const userService = require("../services/user.service");

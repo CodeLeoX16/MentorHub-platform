@@ -1,3 +1,6 @@
+// Purpose: Handles Service controller HTTP requests and coordinates services or models.
+// Flow: Reads request input, calls business logic, and sends a response or forwards errors.
+
 const ServiceModel = require("../models/service.model");
 const httpStatus = require("../util/httpStatus");
 const ApiError = require("../helper/apiError");

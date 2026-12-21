@@ -1,3 +1,6 @@
+// Purpose: Defines the Debug route HTTP routes and maps them to validation/controller modules.
+// Flow: Imports route dependencies, registers endpoints, and exports the router or route table.
+
 const express = require("express");
 const debugController = require("../../controllers/debug.controller");
 const asyncHandler = require("../../helper/asyncHandler");

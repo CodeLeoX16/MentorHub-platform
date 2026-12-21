@@ -1,3 +1,6 @@
+// Purpose: Handles Admin controller HTTP requests and coordinates services or models.
+// Flow: Reads request input, calls business logic, and sends a response or forwards errors.
+
 const UserModel = require('../models/user.model');
 const BookingModel = require('../models/booking.model');
 const httpStatus = require('../util/httpStatus');

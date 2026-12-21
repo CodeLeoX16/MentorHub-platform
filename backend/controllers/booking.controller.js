@@ -1,3 +1,6 @@
+// Purpose: Handles Booking controller HTTP requests and coordinates services or models.
+// Flow: Reads request input, calls business logic, and sends a response or forwards errors.
+
 const Razorpay = require("razorpay");
 const crypto = require("crypto");
 const moment = require("moment");

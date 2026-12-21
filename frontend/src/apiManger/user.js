@@ -1,3 +1,6 @@
+// Purpose: Defines frontend API calls for User.
+// Flow: Builds requests with the shared Axios instance and exports functions used by React code.
+
 import AxiosInstances from ".";
 
 const uploadImage = async (formData) => {

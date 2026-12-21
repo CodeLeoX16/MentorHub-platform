@@ -1,3 +1,6 @@
+// Purpose: Contains Availability service business logic kept separate from HTTP routing.
+// Flow: Uses models or integrations, performs the operation, and returns a result or throws an application error.
+
 const AvailabilityModel = require("../models/availability.model");
 const ApiError = require("../helper/apiError");
 const httpStatus = require("../util/httpStatus");

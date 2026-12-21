@@ -1,3 +1,6 @@
+// Purpose: Renders the React Signin page.
+// Flow: Loads state or API data, handles interactions, renders JSX, and exports the page.
+
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { NavLink, useNavigate } from "react-router-dom";

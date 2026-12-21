@@ -1,3 +1,6 @@
+// Purpose: Is the root React application component.
+// Flow: Configures providers, routing, and protected or public route rendering.
+
 import { HashRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import routes from "./routes";

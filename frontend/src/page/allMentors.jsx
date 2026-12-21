@@ -1,3 +1,6 @@
+// Purpose: Renders the React All Mentors page.
+// Flow: Loads state or API data, handles interactions, renders JSX, and exports the page.
+
 import React, { useEffect, useState, useMemo } from "react";
 import useMentorStore from "../store/mentors";
 import MentorCard from "../components/MentorCard";

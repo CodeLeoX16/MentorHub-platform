@@ -1,3 +1,6 @@
+// Purpose: Contains Email service business logic kept separate from HTTP routing.
+// Flow: Uses models or integrations, performs the operation, and returns a result or throws an application error.
+
 const path = require("path");
 const ejs = require("ejs");
 const nodemailer = require("nodemailer");

@@ -1,3 +1,6 @@
+// Purpose: Contains Zoom service business logic kept separate from HTTP routing.
+// Flow: Uses models or integrations, performs the operation, and returns a result or throws an application error.
+
 const axios = require("axios");
 const config = require("../config");
 

@@ -1,3 +1,6 @@
+// Purpose: Renders the React Refer Earn page.
+// Flow: Loads state or API data, handles interactions, renders JSX, and exports the page.
+
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
 import { Nav } from "../components/Nav";

@@ -1,3 +1,6 @@
+// Purpose: Runs the Set User Role maintenance script.
+// Flow: Connects to the application or database, performs the task, and reports or closes the result.
+
 require("../config/db");
 const User = require("../models/user.model");
 

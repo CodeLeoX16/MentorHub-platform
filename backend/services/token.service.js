@@ -1,3 +1,6 @@
+// Purpose: Contains Token service business logic kept separate from HTTP routing.
+// Flow: Uses models or integrations, performs the operation, and returns a result or throws an application error.
+
 const jwt = require("jsonwebtoken");
 const moment = require("moment");
 const config = require("../config");

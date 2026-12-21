@@ -1,3 +1,6 @@
+// Purpose: Handles Mentor controller HTTP requests and coordinates services or models.
+// Flow: Reads request input, calls business logic, and sends a response or forwards errors.
+
 const mentorService = require("../services/mentor.service");
 const ApiError = require("../helper/apiError");
 const httpStatus = require("../util/httpStatus");

@@ -1,3 +1,6 @@
+// Purpose: Renders the React Dashboard page.
+// Flow: Loads state or API data, handles interactions, renders JSX, and exports the page.
+
 import React from "react";
 import Sidebar from "../../components/Sidebar";
 import DashboardNavbar from "../../components/DashboardNavbar";

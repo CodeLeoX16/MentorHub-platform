@@ -1,3 +1,6 @@
+// Purpose: Provides Express middleware for Upload.
+// Flow: Runs between request and response, calls next on success, or forwards an error.
+
 const multer = require("multer");
 const path = require("path");
 

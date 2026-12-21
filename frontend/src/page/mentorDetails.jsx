@@ -1,3 +1,6 @@
+// Purpose: Renders the React Mentor Details page.
+// Flow: Loads state or API data, handles interactions, renders JSX, and exports the page.
+
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import mentorAPI from "../apiManger/mentor";

@@ -1,3 +1,6 @@
+// Purpose: Defines the Index HTTP routes and maps them to validation/controller modules.
+// Flow: Imports route dependencies, registers endpoints, and exports the router or route table.
+
 import SignIn from "../page/signin";
 import SignUp from "../page/signup";
 import Home from "../page";

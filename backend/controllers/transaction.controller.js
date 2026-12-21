@@ -1,3 +1,6 @@
+// Purpose: Handles Transaction controller HTTP requests and coordinates services or models.
+// Flow: Reads request input, calls business logic, and sends a response or forwards errors.
+
 const transactionService = require("../services/transaction.service");
 const httpStatus = require("../util/httpStatus");
 
