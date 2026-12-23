@@ -1,0 +1,76 @@
+.booking-page {
+  color: #0f172a;
+}
+
+.booking-hero {
+  background:
+    radial-gradient(circle at 90% 15%, rgba(147, 197, 253, 0.35), transparent 30%),
+    linear-gradient(115deg, #eff6ff 0%, #f8faff 55%, #eef2ff 100%);
+}
+
+.booking-table .ant-table {
+  color: #334155;
+}
+
+.booking-table .ant-table-thead > tr > th {
+  background: #f8faff;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.booking-table .ant-table-tbody > tr > td {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.booking-table .ant-table-tbody > tr:hover > td {
+  background: #f8faff !important;
+}
+
+.booking-table .ant-pagination .ant-pagination-item-active {
+  border-color: #2563eb;
+}
+
+.booking-table .ant-pagination .ant-pagination-item-active a {
+  color: #1d4ed8;
+}
+
+.booking-tab {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 0;
+  border-radius: 0.65rem;
+  padding: 0.65rem 1rem;
+  background: transparent;
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.booking-tab:hover {
+  color: #1d4ed8;
+}
+
+.booking-tab.is-active {
+  background: #fff;
+  color: #1d4ed8;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.booking-tab:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .booking-tab {
+    flex: initial;
+  }
+}

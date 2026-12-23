@@ -7,10 +7,10 @@ import { Nav } from "./Nav";
 
 const Layout = ({ children }) => {
   return (
-    <div className="relative flex flex-col min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-purple-500 selection:text-white">
-      {/* Subtle Background Glow behind Header */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-96 overflow-hidden">
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-purple-500/10 rounded-full blur-[120px]" />
+    <div className="relative flex flex-col min-h-screen bg-[#F8FAFC] text-slate-900 antialiased selection:bg-[#1D4ED8] selection:text-white">
+      {/* Subtle cobalt wash behind the header */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-80 overflow-hidden">
+        <div className="absolute -top-36 left-1/2 -translate-x-1/2 w-[640px] h-[300px] bg-[#1D4ED8]/10 rounded-full blur-[120px]" />
       </div>
 
       {/* Sticky Header Layer */}
@@ -23,10 +23,10 @@ const Layout = ({ children }) => {
         {children}
       </main>
 
-      {/* Footer at the Bottom */}
-      <footer className="relative z-10 mt-auto border-t border-slate-200/80 bg-white">
+      {/* Wave Footer sits directly on the page surface */}
+      <div className="relative z-10 mt-auto">
         <Footer />
-      </footer>
+      </div>
     </div>
   );
 };

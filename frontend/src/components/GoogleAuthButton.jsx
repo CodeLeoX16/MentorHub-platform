@@ -3,14 +3,18 @@
 
 import React from "react";
 import { GoogleLogin } from "@react-oauth/google";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import auth from "../apiManger/auth";
 import useUserStore from "../store/user";
 import { setToken } from "../helper";
 
+const isSafeRedirect = (target) =>
+  typeof target === "string" && target.startsWith("/") && !target.startsWith("//");
+
 const GoogleAuthButton = ({ role = "student" }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { setUser } = useUserStore();
 
   const handleSuccess = async (credentialResponse) => {
@@ -20,33 +24,46 @@ const GoogleAuthButton = ({ role = "student" }) => {
         role,
       });
 
-      setUser(response.data.user);
-      const accessToken = response.data.tokens?.access?.token || response.data.token;
-      setToken(accessToken);
+      const loggedInUser = response?.data?.user;
+      setUser(loggedInUser);
+
+      const accessToken =
+        response?.data?.tokens?.access?.token || response?.data?.token;
+      if (accessToken) {
+        setToken(accessToken);
+      }
 
       toast.success("Signed in with Google!");
-      if (response.data.user?.role === "admin") {
-        navigate("/dashboard/admin");
+
+      const redirectTarget = new URLSearchParams(location.search).get("redirect");
+      if (isSafeRedirect(redirectTarget)) {
+        navigate(redirectTarget, { replace: true });
+      } else if (loggedInUser?.role === "admin") {
+        navigate("/dashboard/admin", { replace: true });
       } else {
-        navigate("/");
+        navigate("/", { replace: true });
       }
     } catch (error) {
       console.error("Google login error:", error);
-      toast.error(error?.response?.data?.message || "Google authentication failed.");
+      toast.error(
+        error?.response?.data?.message || "Google authentication failed."
+      );
     }
   };
 
   return (
     <div className="w-full flex justify-center">
-      <GoogleLogin
-        onSuccess={handleSuccess}
-        onError={() => toast.error("Google sign-in was cancelled or failed.")}
-        theme="outline"
-        size="large"
-        width="360"
-        text="continue_with"
-        shape="pill"
-      />
+      <div className="w-full max-w-[360px] rounded-full p-0.5 bg-blue-50/80 border border-blue-100 flex justify-center">
+        <GoogleLogin
+          onSuccess={handleSuccess}
+          onError={() => toast.error("Google sign-in was cancelled or failed.")}
+          theme="outline"
+          size="large"
+          width="356"
+          text="continue_with"
+          shape="pill"
+        />
+      </div>
     </div>
   );
 };

@@ -76,7 +76,8 @@ const OtpVerificationModal = ({ email, isOpen, onClose }) => {
     try {
       const response = await auth.verifyOtp({ email, otp });
       setUser(response.data.user);
-      const accessToken = response.data.tokens?.access?.token || response.data.token;
+      const accessToken =
+        response.data.tokens?.access?.token || response.data.token;
       setToken(accessToken);
 
       toast.success("Email verified! Welcome to MentorHub.");
@@ -108,23 +109,27 @@ const OtpVerificationModal = ({ email, isOpen, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm px-4">
-      <div className="relative w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl border border-slate-100 space-y-6">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] px-4">
+      <div className="relative w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl border border-slate-200 space-y-6">
         <button
           onClick={onClose}
           type="button"
-          className="absolute right-4 top-4 text-slate-400 hover:text-slate-600"
+          aria-label="Close verification modal"
+          className="absolute right-4 top-4 text-slate-400 hover:text-slate-700"
         >
           <HiXMark size={22} />
         </button>
 
         <div className="text-center space-y-2">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-purple-100 text-purple-600">
-            <HiShieldCheck size={28} />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-[#1D4ED8] border border-blue-100">
+            <HiShieldCheck size={26} />
           </div>
-          <h2 className="text-2xl font-extrabold text-slate-900">Verify Your Email</h2>
+          <h2 className="text-2xl font-extrabold text-slate-900">
+            Verify Your Email
+          </h2>
           <p className="text-sm text-slate-500">
-            We sent a 6-digit code to <span className="font-semibold text-slate-800">{email}</span>
+            We sent a 6-digit code to{" "}
+            <span className="font-semibold text-slate-800">{email}</span>
           </p>
         </div>
 
@@ -140,7 +145,7 @@ const OtpVerificationModal = ({ email, isOpen, onClose }) => {
                 value={digit}
                 onChange={(e) => handleChange(index, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(index, e)}
-                className="h-12 w-11 rounded-xl border border-slate-200 text-center text-lg font-bold text-slate-900 shadow-sm focus:border-purple-500 focus:outline-none focus:ring-4 focus:ring-purple-500/20"
+                className="h-12 w-11 rounded-xl border border-slate-300 text-center text-lg font-bold text-slate-900 shadow-sm focus:border-[#1D4ED8] focus:outline-none focus:ring-4 focus:ring-[#1D4ED8]/20"
               />
             ))}
           </div>
@@ -148,14 +153,14 @@ const OtpVerificationModal = ({ email, isOpen, onClose }) => {
           <button
             type="submit"
             disabled={isVerifying}
-            className="w-full h-11 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-pink-600 shadow-lg shadow-purple-600/25 hover:brightness-110 transition-all flex items-center justify-center"
+            className="w-full h-11 rounded-lg font-semibold text-sm text-white bg-[#1D4ED8] hover:bg-[#1E40AF] shadow-sm transition-colors flex items-center justify-center"
           >
             {isVerifying ? <Spin size="small" /> : "Verify & Continue"}
           </button>
         </form>
 
         <div className="text-center text-sm text-slate-500">
-          Didn't receive the code?{" "}
+          Didn&apos;t receive the code?{" "}
           <button
             type="button"
             onClick={handleResend}
@@ -163,7 +168,7 @@ const OtpVerificationModal = ({ email, isOpen, onClose }) => {
             className={`font-semibold ${
               cooldown > 0
                 ? "text-slate-400 cursor-not-allowed"
-                : "text-purple-600 hover:underline"
+                : "text-[#1D4ED8] hover:underline"
             }`}
           >
             {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend OTP"}

@@ -2,7 +2,7 @@
 // Flow: Loads state or API data, handles interactions, renders JSX, and exports the page.
 
 import React, { useEffect, useState, useCallback } from "react";
-import { Table, Button, Spin } from "antd";
+import { Table, Button, Spin, Tag } from "antd";
 import moment from "moment";
 import booking from "../../apiManger/booking";
 import Dashboard from "./dashboard";
@@ -11,14 +11,14 @@ import useUserStore from "../../store/user";
 const Booking = () => {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState("upcoming"); // 'upcoming' or 'past'
+  const [activeTab, setActiveTab] = useState("upcoming");
   const { user } = useUserStore();
 
   const fetchBookings = useCallback(async () => {
     setLoading(true);
     try {
       const res =
-        user?.role === "mentor"   
+        user?.role === "mentor"
           ? await booking.getMentorBookings()
           : await booking.getStudentBookigs();
       setBookings(res?.data?.bookings || []);
@@ -32,13 +32,11 @@ const Booking = () => {
     fetchBookings();
   }, [fetchBookings]);
 
-  // Filter bookings based on active tab
-  const filteredBookings = bookings.filter((booking) => {
+  const filteredBookings = bookings.filter((item) => {
     if (activeTab === "upcoming") {
-      return moment(booking.dateAndTime).isAfter(moment()); // Future bookings
-    } else {
-      return moment(booking.dateAndTime).isBefore(moment()); // Past bookings
+      return moment(item.dateAndTime).isAfter(moment());
     }
+    return moment(item.dateAndTime).isBefore(moment());
   });
 
   const columns = [
@@ -46,75 +44,91 @@ const Booking = () => {
       title: "Date",
       dataIndex: "dateAndTime",
       key: "date",
-      render: (text) => moment(text).format("DD MMM YYYY"), // Render only date
+      render: (text) => moment(text).format("DD MMM YYYY"),
     },
     {
       title: "Time",
       dataIndex: "dateAndTime",
       key: "time",
-      render: (text) => moment(text).format("hh:mm A"), // Render only time
+      render: (text) => moment(text).format("hh:mm A"),
     },
     {
       title: "Status",
       dataIndex: "status",
       key: "status",
+      render: (status) => (
+        <Tag
+          color={
+            status === "confirmed"
+              ? "green"
+              : status === "pending"
+              ? "gold"
+              : "default"
+          }
+        >
+          {status || "pending"}
+        </Tag>
+      ),
     },
     {
       title: "Price",
       dataIndex: "price",
       key: "price",
-      render: (price) => `₹${price}`,
+      render: (price) => `₹${price || 0}`,
     },
-    // {
-    //   title: "Action",
-    //   key: "action",
-    //   render: (text, record) =>
-    //     record.status === "pending" ? (
-    //       <Button type="primary" onClick={() => handlePayNow(record._id)}>
-    //         Pay Now
-    //       </Button>
-    //     ) : null,
-    // },
+    {
+      title: "Meeting",
+      dataIndex: "meetingLink",
+      key: "meetingLink",
+      render: (link) =>
+        link ? (
+          <a
+            href={link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#1D4ED8] font-semibold hover:underline"
+          >
+            Join Call
+          </a>
+        ) : (
+          <span className="text-slate-400 text-xs">Pending</span>
+        ),
+    },
   ];
-
-  // Apply different row class based on booking status
-  const rowClassName = (record) => {
-    if (record.status === "pending") {
-      return "bg-red-300"; // Tailwind class for red background
-    } else if (record.status === "confirmed") {
-      return "bg-green-200"; // Tailwind class for green background
-    }
-    return "";
-  };
 
   return (
     <Dashboard>
-      <div className="container p-4 mx-auto">
-        <h2 className="text-2xl font-bold">Your Bookings</h2>
-        <div className="flex my-4 space-x-4">
-          <Button
-            type={activeTab === "upcoming" ? "primary" : "default"}
-            onClick={() => setActiveTab("upcoming")}
-          >
-            Upcoming Bookings
-          </Button>
-          <Button
-            type={activeTab === "past" ? "primary" : "default"}
-            onClick={() => setActiveTab("past")}
-          >
-            Past Bookings
-          </Button>
+      <div className="p-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-2xl font-bold text-slate-900">Your Bookings</h2>
+          <div className="flex gap-2">
+            <Button
+              type={activeTab === "upcoming" ? "primary" : "default"}
+              className={activeTab === "upcoming" ? "!bg-[#1D4ED8]" : ""}
+              onClick={() => setActiveTab("upcoming")}
+            >
+              Upcoming
+            </Button>
+            <Button
+              type={activeTab === "past" ? "primary" : "default"}
+              className={activeTab === "past" ? "!bg-[#1D4ED8]" : ""}
+              onClick={() => setActiveTab("past")}
+            >
+              Past
+            </Button>
+          </div>
         </div>
 
         {loading ? (
-          <Spin size="large" />
+          <div className="flex justify-center py-10">
+            <Spin size="large" />
+          </div>
         ) : (
           <Table
             columns={columns}
             dataSource={filteredBookings}
-            pagination={{ pageSize: 5 }}
+            pagination={{ pageSize: 6 }}
             rowKey={(record) => record._id}
-            rowClassName={rowClassName} // Apply row color based on status
           />
         )}
       </div>

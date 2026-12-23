@@ -25,49 +25,55 @@ const Profile = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  const social = mentorData?.profile?.social || mentorData?.social || {};
+
   const handleImageChange = async (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      setLoading(true);
-      const formData = new FormData();
-      formData.append("photo", file);   
+    const file = e.target.files?.[0];
+    if (!file) return;
 
-      try {
-        const response = await userAPI.uploadImage(formData);
-        setUser({ ...mentorData, photoUrl: response.data.photoUrl });
-      } catch (error) {
-        console.error("Image upload failed", error);
-      } finally {
-        setLoading(false);
-      }
+    setLoading(true);
+    const formData = new FormData();
+    formData.append("photo", file);
+
+    try {
+      const response = await userAPI.uploadImage(formData);
+      setUser({ ...mentorData, photoUrl: response.data.photoUrl });
+      message.success("Profile photo updated.");
+    } catch (error) {
+      console.error("Image upload failed", error);
+      message.error("Failed to upload photo.");
+    } finally {
+      setLoading(false);
     }
-  };
-
-  const handleEditProfile = () => {
-    setIsEditing(true);
   };
 
   const handleSubmit = async (values) => {
     const updatedUserData = {
-      tags: values.skills.split(",").map((tag) => tag.trim()),
+      tags: (values.skills || "")
+        .split(",")
+        .map((tag) => tag.trim())
+        .filter(Boolean),
       title: values.title,
       bio: values.bio,
       college: values.college,
       social: {
-        linkedin: values.social?.linkedin,
-        github: values.social?.github,
-        twitter: values.social?.twitter,
-        facebook: values.social?.facebook,
-        instagram: values.social?.instagram,
+        linkedin: values.social?.linkedin || "",
+        github: values.social?.github || "",
+        twitter: values.social?.twitter || "",
+        facebook: values.social?.facebook || "",
+        instagram: values.social?.instagram || "",
       },
     };
 
     try {
       setLoading(true);
       const response = await userAPI.updateUser(updatedUserData);
-      setUser(response?.data.user);
+      const nextUser = response?.data?.user || {
+        ...mentorData,
+        profile: { ...mentorData?.profile, ...updatedUserData },
+      };
+      setUser(nextUser);
       message.success("Profile updated successfully!");
-
       setIsEditing(false);
     } catch (error) {
       console.error("Profile update failed", error);
@@ -77,214 +83,178 @@ const Profile = () => {
     }
   };
 
+  const socialLinks = [
+    { key: "linkedin", href: social.linkedin, icon: AiFillLinkedin, cls: "text-[#0A66C2]" },
+    { key: "github", href: social.github, icon: AiFillGithub, cls: "text-slate-800" },
+    { key: "twitter", href: social.twitter, icon: AiFillTwitterCircle, cls: "text-sky-500" },
+    { key: "facebook", href: social.facebook, icon: AiFillFacebook, cls: "text-[#1D4ED8]" },
+    { key: "instagram", href: social.instagram, icon: AiFillInstagram, cls: "text-pink-600" },
+  ];
+
   return (
     <Dashboard>
-      <div className="flex flex-col items-center w-full min-h-screen p-10 bg-gray-100">
-        <h2 className="mb-10 text-5xl font-bold text-center text-blue-800">
-          My Profile
-        </h2>
-        <div className="flex flex-col w-full max-w-5xl p-8 space-y-10 bg-white shadow-lg rounded-xl">
-          <Spin spinning={loading}>
-            <div className="flex justify-center">
-              <Avatar
-                onClick={() => {
-                  if (!loading) {
-                    inputRef.current.click();
-                  }
-                }}
-                size={180}
-                src={mentorData?.photoUrl || "https://via.placeholder.com/180"}
-                className="border-4 border-gray-200 shadow-lg"
-              />
-            </div>
-          </Spin>
-          <div className="text-center">
-            <h3 className="text-4xl font-semibold text-blue-700">
-              {mentorData?.name}
-            </h3>
-            <p className="flex items-center justify-center mt-4 text-lg text-gray-700">
-              <AiOutlineMail className="mr-2" />
-              {mentorData?.email}
-            </p>
-            <p className="flex items-center justify-center mt-2 text-lg text-gray-700">
-              <AiOutlineUser className="mr-2" />
-              {mentorData?.profile?.title}
-            </p>
-            <p className="mt-2 text-lg text-gray-700">
-              Tags: {mentorData?.profile?.tags?.join(", ")}
-            </p>
-            <p className="mt-4 text-lg text-gray-700">
-              Bio: {mentorData?.profile?.bio}
-            </p>
-            {mentorData?.profile?.college && (
-              <p className="mt-2 text-lg text-gray-700">
-                College: {mentorData?.profile?.college}
+      <div className="flex flex-col items-center w-full py-4 px-2 sm:px-6">
+        <div className="w-full max-w-4xl space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+                My Profile
+              </h2>
+              <p className="text-sm text-slate-500 mt-0.5">
+                Click your avatar to upload a new photo.
               </p>
-            )}
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Button
+                type="primary"
+                className="!bg-[#1D4ED8] hover:!bg-[#1E40AF] rounded-lg"
+                onClick={() => setIsEditing(true)}
+              >
+                Edit Profile
+              </Button>
+              {mentorData?.role === "admin" && (
+                <Button
+                  className="rounded-lg"
+                  onClick={() => navigate("/dashboard/admin")}
+                >
+                  Admin Dashboard
+                </Button>
+              )}
+            </div>
           </div>
 
-          <input
-            ref={inputRef}
-            type="file"
-            accept="image/*"
-            onChange={handleImageChange}
-            className="hidden"
-            disabled={loading}
-          />
+          <div className="p-6 sm:p-8 space-y-7 bg-white border border-slate-200/90 shadow-sm rounded-2xl">
+            <Spin spinning={loading}>
+              <div className="flex justify-center">
+                <Avatar
+                  onClick={() => {
+                    if (!loading) inputRef.current?.click();
+                  }}
+                  size={152}
+                  src={
+                    mentorData?.photoUrl ||
+                    `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                      mentorData?.name || "User"
+                    )}&background=1D4ED8&color=fff&bold=true`
+                  }
+                  className="border-4 border-blue-50 shadow-sm cursor-pointer"
+                />
+              </div>
+            </Spin>
 
-          <h3 className="text-2xl font-semibold text-center text-blue-700">
-            Connect with Me
-          </h3>
-          <div className="flex justify-center mt-4 space-x-6">
-            <a
-              href={mentorData?.social?.linkedin || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 hover:text-blue-800"
-            >
-              <AiFillLinkedin className="text-4xl" />
-            </a>
-            <a
-              href={mentorData?.social?.github || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-800 hover:text-gray-900"
-            >
-              <AiFillGithub className="text-4xl" />
-            </a>
-            <a
-              href={mentorData?.social?.twitter || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-400 hover:text-blue-500"
-            >
-              <AiFillTwitterCircle className="text-4xl" />
-            </a>
-            <a
-              href={mentorData?.social?.facebook || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-700 hover:text-blue-900"
-            >
-              <AiFillFacebook className="text-4xl" />
-            </a>
-            <a
-              href={mentorData?.social?.instagram || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-pink-600 hover:text-pink-800"
-            >
-              <AiFillInstagram className="text-4xl" />
-            </a>
+            <div className="text-center space-y-2">
+              <h3 className="text-3xl font-bold text-slate-900">
+                {mentorData?.name}
+              </h3>
+              <p className="flex items-center justify-center gap-2 text-sm text-slate-600">
+                <AiOutlineMail />
+                {mentorData?.email}
+              </p>
+              {mentorData?.profile?.title && (
+                <p className="flex items-center justify-center gap-2 text-sm font-medium text-[#1D4ED8]">
+                  <AiOutlineUser />
+                  {mentorData.profile.title}
+                </p>
+              )}
+              {mentorData?.profile?.college && (
+                <p className="text-sm text-slate-600">
+                  {mentorData.profile.college}
+                </p>
+              )}
+              {mentorData?.profile?.bio && (
+                <p className="max-w-xl mx-auto pt-2 text-sm text-slate-600 leading-relaxed">
+                  {mentorData.profile.bio}
+                </p>
+              )}
+              {mentorData?.profile?.tags?.length > 0 && (
+                <div className="flex flex-wrap justify-center gap-1.5 pt-3">
+                  {mentorData.profile.tags.map((tag, idx) => (
+                    <span
+                      key={idx}
+                      className="px-3 py-1 text-xs font-medium bg-blue-50 text-[#1D4ED8] rounded-full border border-blue-100"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <input
+              ref={inputRef}
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
+              className="hidden"
+              disabled={loading}
+            />
+
+            <div className="pt-5 border-t border-slate-100">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-center text-slate-400 mb-3">
+                Connect with Me
+              </h3>
+              <div className="flex justify-center gap-4">
+                {socialLinks.map(({ key, href, icon: Icon, cls }) => (
+                  <a
+                    key={key}
+                    href={href || "#"}
+                    target={href ? "_blank" : undefined}
+                    rel={href ? "noopener noreferrer" : undefined}
+                    aria-label={key}
+                    className={`p-2.5 rounded-xl border border-slate-200 hover:border-blue-300 hover:bg-blue-50/50 transition-colors ${cls} ${
+                      !href ? "opacity-35 pointer-events-none" : ""
+                    }`}
+                  >
+                    <Icon className="text-2xl" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
-
-          <Button
-            type="primary"
-            className="w-full mt-10 text-lg bg-blue-600 rounded-lg hover:bg-blue-700"
-            onClick={handleEditProfile}
-          >
-            Edit Profile
-          </Button>
-
-          {mentorData?.role === "admin" && (
-            <Button
-              type="default"
-              className="w-full mt-4 text-lg rounded-lg"
-              onClick={() => navigate("/dashboard/admin")}
-            >
-              View Admin Dashboard
-            </Button>
-          )}
 
           <Modal
             title="Edit Profile"
             open={isEditing}
             onCancel={() => setIsEditing(false)}
             footer={null}
+            destroyOnClose
           >
             <Form
               initialValues={{
-                name: mentorData?.name,
-                email: mentorData?.email,
-                title: mentorData?.profile?.title,
-                skills: mentorData?.profile?.tags?.join(", "),
-                bio: mentorData?.profile?.bio,
-                college: mentorData?.profile?.college,
+                title: mentorData?.profile?.title || "",
+                skills: (mentorData?.profile?.tags || []).join(", "),
+                bio: mentorData?.profile?.bio || "",
+                college: mentorData?.profile?.college || "",
                 social: {
-                  linkedin: mentorData?.social?.linkedin,
-                  github: mentorData?.social?.github,
-                  twitter: mentorData?.social?.twitter,
-                  facebook: mentorData?.social?.facebook,
-                  instagram: mentorData?.social?.instagram,
+                  linkedin: social.linkedin || "",
+                  github: social.github || "",
+                  twitter: social.twitter || "",
+                  facebook: social.facebook || "",
+                  instagram: social.instagram || "",
                 },
               }}
               onFinish={handleSubmit}
-              layout="horizontal"
+              layout="vertical"
             >
-              <Form.Item
-                label="Name"
-                name="name"
-                rules={[{ required: true, message: "Please input your name!" }]}
-              >
+              <Form.Item label="Title" name="title">
+                <Input placeholder="e.g., Senior Backend Engineer" />
+              </Form.Item>
+              <Form.Item label="Skills" name="skills">
+                <Input placeholder="Comma separated (e.g., React, Node.js, DSA)" />
+              </Form.Item>
+              <Form.Item label="Bio" name="bio">
+                <Input.TextArea rows={3} />
+              </Form.Item>
+              <Form.Item label="College / Organization" name="college">
                 <Input />
               </Form.Item>
-
-              <Form.Item
-                label="Email"
-                name="email"
-                rules={[
-                  { required: true, message: "Please input your email!" },
-                ]}
-              >
-                <Input />
-              </Form.Item>
-
-              <Form.Item
-                label="Title"
-                name="title"
-                rules={[
-                  { required: true, message: "Please input your title!" },
-                ]}
-              >
-                <Input />
-              </Form.Item>
-
-              <Form.Item
-                label="Skills"
-                name="skills"
-                rules={[
-                  { required: true, message: "Please input your skills!" },
-                ]}
-              >
-                <Input placeholder="Comma separated (e.g., JavaScript, React)" />
-              </Form.Item>
-
-              <Form.Item
-                label="Bio"
-                name="bio"
-                rules={[{ required: true, message: "Please input your bio!" }]}
-              >
-                <Input.TextArea rows={4} />
-              </Form.Item>
-
-              <Form.Item
-                label="College"
-                name="college"
-                rules={[
-                  { required: true, message: "Please input your college!" },
-                ]}
-              >
-                <Input />
-              </Form.Item>
-
-              <h3 className="mt-4 mb-2">Social Links</h3>
               <Form.Item label="LinkedIn" name={["social", "linkedin"]}>
                 <Input />
               </Form.Item>
               <Form.Item label="GitHub" name={["social", "github"]}>
                 <Input />
               </Form.Item>
-              <Form.Item label="Twitter" name={["social", "twitter"]}>
+              <Form.Item label="Twitter / X" name={["social", "twitter"]}>
                 <Input />
               </Form.Item>
               <Form.Item label="Facebook" name={["social", "facebook"]}>
@@ -293,16 +263,13 @@ const Profile = () => {
               <Form.Item label="Instagram" name={["social", "instagram"]}>
                 <Input />
               </Form.Item>
-
-              <Form.Item>
-                <Button
-                  type="primary"
-                  htmlType="submit"
-                  className="w-full bg-blue-600"
-                >
-                  Save Changes
-                </Button>
-              </Form.Item>
+              <Button
+                type="primary"
+                htmlType="submit"
+                className="w-full !bg-[#1D4ED8] hover:!bg-[#1E40AF]"
+              >
+                Save Changes
+              </Button>
             </Form>
           </Modal>
         </div>
@@ -312,4 +279,3 @@ const Profile = () => {
 };
 
 export default Profile;
-   

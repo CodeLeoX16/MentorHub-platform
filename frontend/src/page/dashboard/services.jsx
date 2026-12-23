@@ -5,23 +5,22 @@ import React, { useEffect, useState } from "react";
 import Dashboard from "./dashboard";
 import ServiceCard from "../../components/ServiceCard";
 import service from "../../apiManger/service";
-import { Button, Input, Modal, Form, Spin, Switch } from "antd"; // Ant Design components for form, modal, and message
+import { Button, Input, Modal, Form, Spin, Switch } from "antd";
 import toast from "react-hot-toast";
 import { FiPlus } from "react-icons/fi";
 
 const Services = () => {
   const [services, setServices] = useState([]);
-  const [isModalVisible, setIsModalVisible] = useState(false); // Modal visibility state
-  const [editingService, setEditingService] = useState(null); // State for the service being edited
-  const [loading, setLoading] = useState(true); // Loading state
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [editingService, setEditingService] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  // Fetch all services
   useEffect(() => {
     const fetchServices = async () => {
-      setLoading(true);   
+      setLoading(true);
       try {
-        const response = await service.getAllServices(); // Handle async call
-        setServices(response?.data?.services);
+        const response = await service.getAllServices();
+        setServices(response?.data?.services || []);
       } catch (error) {
         console.error("Error fetching services:", error);
       } finally {
@@ -29,16 +28,15 @@ const Services = () => {
       }
     };
 
-    fetchServices(); // Call the function to fetch services
+    fetchServices();
   }, []);
 
-  // Handle form submission to create a new service
   const handleCreateService = async (values) => {
     setLoading(true);
     try {
       const response = await service.createService(values);
-      setServices((prevServices) => [...prevServices, response?.data?.service]); // Add new service to the list
-      setIsModalVisible(false); // Close the modal after creating service
+      setServices((prevServices) => [...prevServices, response?.data?.service]);
+      setIsModalVisible(false);
       toast.success("Service created successfully!");
     } catch (error) {
       console.error("Error creating service:", error);
@@ -47,7 +45,6 @@ const Services = () => {
     }
   };
 
-  // Handle form submission to edit an existing service
   const handleEditService = async (values) => {
     setLoading(true);
     try {
@@ -56,9 +53,9 @@ const Services = () => {
         prevServices.map((servic) =>
           servic._id === editingService._id ? response.data.service : servic
         )
-      ); // Update the edited service in the list
-      setIsModalVisible(false); // Close the modal after editing service
-      setEditingService(null); // Reset editing state
+      );
+      setIsModalVisible(false);
+      setEditingService(null);
       toast.success("Service updated successfully!");
     } catch (error) {
       console.error("Error editing service:", error);
@@ -68,40 +65,71 @@ const Services = () => {
     }
   };
 
-  const handleEdit = (service) => {
-    setEditingService(service); // Set the selected service for editing
-    setIsModalVisible(true); // Open the modal for editing
+  const handleToggleActive = async (item) => {
+    if (!item?._id) return;
+    setLoading(true);
+    try {
+      const nextActive = !item.active;
+      const response = await service.editService(item._id, {
+        active: nextActive,
+      });
+      const updated = response?.data?.service || { ...item, active: nextActive };
+      setServices((prev) =>
+        prev.map((s) => (s._id === item._id ? updated : s))
+      );
+      toast.success(
+        updated.active ? "Service enabled" : "Service disabled"
+      );
+    } catch (error) {
+      console.error("Error toggling service status:", error);
+      toast.error("Failed to update service status.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleEdit = (item) => {
+    setEditingService(item);
+    setIsModalVisible(true);
   };
 
   return (
     <Dashboard>
-      <div className="p-6">
+      <div className="p-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-semibold">Your Services</h2>
+          <div>
+            <h2 className="text-2xl font-bold text-slate-900">Your Services</h2>
+            <p className="text-sm text-slate-500 mt-0.5">
+              Publish active 1:1 sessions for students to book.
+            </p>
+          </div>
 
-          {/* Button to open the modal for creating a new service */}
           <Button
-            className="!rounded "
+            className="!rounded-lg !bg-[#1D4ED8] hover:!bg-[#1E40AF]"
             type="primary"
-            onClick={() => setIsModalVisible(true)}
+            onClick={() => {
+              setEditingService(null);
+              setIsModalVisible(true);
+            }}
           >
-            <FiPlus className="inline-block mr-2" /> Add New
+            <FiPlus className="inline-block mr-1.5" /> Add New
           </Button>
         </div>
 
-        {/* Form modal for creating or editing a service */}
         <Modal
           title={editingService ? "Edit Service" : "Create New Service"}
           open={isModalVisible}
           onCancel={() => {
             setIsModalVisible(false);
-            setEditingService(null); // Reset editing state if modal is closed
+            setEditingService(null);
           }}
           footer={null}
+          destroyOnClose
         >
           <Form
             onFinish={editingService ? handleEditService : handleCreateService}
-            initialValues={editingService || { active: false }} // Prefill form with service data if editing
+            initialValues={editingService || { active: false }}
+            layout="vertical"
           >
             <Form.Item
               label="Name"
@@ -110,7 +138,7 @@ const Services = () => {
                 { required: true, message: "Please enter the service name!" },
               ]}
             >
-              <Input />
+              <Input placeholder="e.g., System Design Mock Interview" />
             </Form.Item>
             <Form.Item
               label="Description"
@@ -122,10 +150,10 @@ const Services = () => {
                 },
               ]}
             >
-              <Input.TextArea />
+              <Input.TextArea rows={3} />
             </Form.Item>
             <Form.Item
-              label="Duration"
+              label="Duration (minutes)"
               name="duration"
               rules={[
                 {
@@ -134,35 +162,39 @@ const Services = () => {
                 },
               ]}
             >
-              <Input type="number" />
+              <Input type="number" min={1} />
             </Form.Item>
             <Form.Item
-              label="Price"
+              label="Price (INR)"
               name="price"
               rules={[
                 { required: true, message: "Please enter the service price!" },
               ]}
             >
-              <Input type="number" />
+              <Input type="number" min={0} />
             </Form.Item>
 
             <Form.Item label="Active" name="active" valuePropName="checked">
               <Switch />
             </Form.Item>
-            <Button type="primary" htmlType="submit">
+            <Button
+              type="primary"
+              htmlType="submit"
+              className="w-full !bg-[#1D4ED8] hover:!bg-[#1E40AF]"
+            >
               {editingService ? "Save Changes" : "Create Service"}
             </Button>
           </Form>
         </Modal>
 
-        {/* Display services in a grid */}
         <Spin spinning={loading}>
-          <div className="grid grid-cols-1 gap-6 mt-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 mt-4 md:grid-cols-2 lg:grid-cols-3">
             {services?.map((servic) => (
               <ServiceCard
                 key={servic._id}
                 service={servic}
-                onEdit={() => handleEdit(servic)} // Pass the service to the edit function
+                onEdit={() => handleEdit(servic)}
+                onToggleActive={() => handleToggleActive(servic)}
               />
             ))}
           </div>

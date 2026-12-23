@@ -15,7 +15,7 @@ import {
   FiLink,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { HiSparkles, HiGift } from "react-icons/hi2";
+import { HiGift } from "react-icons/hi2";
 
 const DEPLOYED_URL = "https://mentorhub-platform-frontend2.onrender.com";
 
@@ -49,13 +49,11 @@ const ReferEarn = () => {
   const referBoxRef = useRef(null);
   const tiersRef = useRef(null);
 
-  // Personalized referral link using your deployed MentorHub URL
   const referralCode = user?.username || "MENTORHUB100";
-  // Change this line in frontend/src/page/referEarn.jsx:
   const referralLink = `${DEPLOYED_URL}/#/signup/student?ref=${encodeURIComponent(
-  referralCode
+    referralCode
   )}`;
-  const whatsappMessage = `Hey! 🚀 Join me on MentorHub for 1:1 career mentorship, mock interviews, and coding guidance from top industry mentors. Sign up using my referral link and unlock exclusive session rewards:\n\n${referralLink}`;
+  const whatsappMessage = `Hey! Join me on MentorHub for 1:1 career mentorship, mock interviews, and coding guidance from industry mentors. Sign up using my link:\n\n${referralLink}`;
 
   const handleCopyLink = async () => {
     try {
@@ -80,37 +78,31 @@ const ReferEarn = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B1120] text-white antialiased selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 antialiased selection:bg-[#1D4ED8] selection:text-white">
       <Nav />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-14 pb-20 lg:pt-20 lg:pb-24 px-4 sm:px-6 lg:px-8">
-        {/* Subtle ambient glow */}
-        <div className="pointer-events-none absolute -top-32 left-1/4 w-[500px] h-[350px] bg-orange-500/10 rounded-full blur-[130px]" />
-        <div className="pointer-events-none absolute top-20 right-1/4 w-[420px] h-[300px] bg-indigo-500/10 rounded-full blur-[130px]" />
-
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column */}
-          <div className="lg:col-span-6 space-y-6">
-            <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.12]">
-              <span className="block text-white">Refer Friends.</span>
-              <span className="block bg-gradient-to-r from-[#FF7A1A] via-[#FF8C38] to-[#FFA64D] bg-clip-text text-transparent">
-                Earn Big Rewards!
-              </span>
+      <section className="bg-gradient-to-br from-[#EEF4FF] via-[#F8FAFC] to-[#E6EEFF] border-b border-slate-200/70 pt-14 pb-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6 space-y-5">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-blue-100 text-xs font-semibold text-[#1D4ED8]">
+              <HiGift size={14} /> Referral Program
+            </span>
+            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-950 leading-[1.12]">
+              Refer Friends.{" "}
+              <span className="text-[#1D4ED8]">Earn Big Rewards.</span>
             </h1>
 
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
-              Help your friends upskill with MentorHub 1:1 mentorship sessions
-              and earn Amazon Gift Vouchers for every successful booking. It's a
-              win-win! 🎉
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
+              Invite classmates and friends preparing for placements to book a
+              1:1 MentorHub session and unlock gift vouchers and free reviews.
             </p>
 
-            {/* Primary CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => scrollToSection(referBoxRef)}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm text-white bg-gradient-to-r from-[#FF6B1A] to-[#FF8A34] shadow-lg shadow-orange-500/30 hover:brightness-110 active:scale-[0.98] transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm text-white bg-[#1D4ED8] hover:bg-[#1E40AF] shadow-sm transition-colors"
               >
                 <span>Start Referring</span>
                 <FiLink size={16} />
@@ -119,113 +111,79 @@ const ReferEarn = () => {
               <button
                 type="button"
                 onClick={() => scrollToSection(tiersRef)}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] border border-slate-700/80 hover:border-slate-500 transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 shadow-sm transition-colors"
               >
                 View Reward Tiers
               </button>
             </div>
           </div>
 
-          {/* Right Column: Visual Card + Recent Payouts Widget */}
+          {/* Right Summary Card */}
           <div className="lg:col-span-6">
-            <div className="rounded-2xl overflow-hidden bg-[#11192C] border border-slate-800/90 shadow-2xl">
-              {/* Top Banner Image */}
-              <div className="relative h-56 sm:h-64 w-full overflow-hidden">
+            <div className="rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-md">
+              <div className="relative h-52 sm:h-60 w-full overflow-hidden">
                 <img
                   src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80"
                   alt="Students collaborating on MentorHub"
                   className="w-full h-full object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#11192C] via-[#11192C]/25 to-transparent" />
               </div>
-
-              {/* Bottom Payouts Stats Bar */}
               <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-2">
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
-                    RECENT PAYOUTS <span>💸</span>
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    Recent Monthly Payouts
                   </p>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-extrabold text-white">
+                    <span className="text-3xl font-extrabold text-slate-950">
                       ₹15,000
                     </span>
-                    <span className="text-xs text-slate-400">this month</span>
-                  </div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-xs font-medium text-amber-300">
-                    <span>🔥</span>
-                    <span>Top Referrer: Amit S.</span>
+                    <span className="text-xs text-slate-500">distributed</span>
                   </div>
                 </div>
-
-                {/* Enrolled Friends Avatars */}
-                <div className="flex flex-col sm:items-end gap-2">
-                  <div className="flex -space-x-2">
-                    <img
-                      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
-                      alt="Friend 1"
-                      className="w-8 h-8 rounded-full object-cover ring-2 ring-[#11192C]"
-                    />
-                    <img
-                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
-                      alt="Friend 2"
-                      className="w-8 h-8 rounded-full object-cover ring-2 ring-[#11192C]"
-                    />
-                    <img
-                      src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"
-                      alt="Friend 3"
-                      className="w-8 h-8 rounded-full object-cover ring-2 ring-[#11192C]"
-                    />
-                  </div>
-                  <p className="text-xs text-slate-300">
-                    <strong className="text-white">3 friends</strong> enrolled
-                  </p>
-                </div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-xs font-semibold text-[#1D4ED8] w-fit">
+                  Top Referrer: Amit S.
+                </span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Referral Link & WhatsApp Share Box */}
-      <section ref={referBoxRef} className="px-4 sm:px-6 lg:px-8 pb-20">
-        <div className="max-w-4xl mx-auto rounded-2xl bg-gradient-to-br from-[#131C31] to-[#0F172A] border border-slate-800 p-6 sm:p-8 shadow-2xl space-y-6">
+      {/* Referral Link Box */}
+      <section ref={referBoxRef} className="px-4 sm:px-6 lg:px-8 py-14">
+        <div className="max-w-4xl mx-auto rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-                <HiGift className="text-[#FF7A1A]" size={24} />
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
                 Your Unique Referral Link
               </h2>
-              <p className="text-sm text-slate-400 mt-1">
-                Share your MentorHub link directly on WhatsApp or copy it to
-                invite friends.
+              <p className="text-sm text-slate-500 mt-0.5">
+                Share directly on WhatsApp or copy the link for your friends.
               </p>
             </div>
-            {user && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-xs font-semibold text-orange-300 w-fit">
-                <HiSparkles /> Code: {referralCode}
-              </span>
-            )}
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-xs font-semibold text-[#1D4ED8] w-fit">
+              Code: {referralCode}
+            </span>
           </div>
 
-          {/* Link Input + Copy & WhatsApp Buttons */}
           <div className="flex flex-col md:flex-row items-stretch gap-3">
-            <div className="flex-1 flex items-center px-4 py-3 rounded-xl bg-[#0B1120] border border-slate-700/90 text-sm text-slate-200 font-mono overflow-x-auto">
+            <div className="flex-1 flex items-center px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 text-sm text-slate-800 font-mono overflow-x-auto">
               <span className="truncate select-all">{referralLink}</span>
             </div>
 
             <button
               type="button"
               onClick={handleCopyLink}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition-all shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-semibold text-sm bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 transition-colors shrink-0"
             >
               {copied ? (
                 <>
-                  <FiCheck className="text-emerald-400" size={17} />
+                  <FiCheck className="text-emerald-600" size={16} />
                   <span>Copied!</span>
                 </>
               ) : (
                 <>
-                  <FiCopy size={16} />
+                  <FiCopy size={15} />
                   <span>Copy Link</span>
                 </>
               )}
@@ -234,80 +192,77 @@ const ReferEarn = () => {
             <button
               type="button"
               onClick={handleWhatsAppShare}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-[#25D366] hover:bg-[#20BD5A] text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition-all shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm bg-[#25D366] hover:bg-[#1FB858] text-slate-950 transition-colors shrink-0"
             >
-              <FaWhatsapp size={19} />
+              <FaWhatsapp size={18} />
               <span>Share on WhatsApp</span>
             </button>
           </div>
         </div>
       </section>
 
-      {/* How the Referral Program Works */}
-      <section className="px-4 sm:px-6 lg:px-8 pb-20">
-        <div className="max-w-5xl mx-auto text-center space-y-3 mb-12">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            How the Referral Program Works
+      {/* How It Works */}
+      <section className="px-4 sm:px-6 lg:px-8 pb-14">
+        <div className="max-w-5xl mx-auto text-center space-y-2 mb-10">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
+            How It Works
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
-            Complete the referral sequence to easily track progress and unlock
-            successful eligibility milestone payouts.
+          <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+            Three simple steps to earn rewards with your friends.
           </p>
         </div>
 
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="rounded-2xl bg-[#11192C] border border-slate-800 p-6 space-y-3">
-            <div className="w-11 h-11 rounded-xl bg-orange-500/15 text-[#FF7A1A] flex items-center justify-center font-bold">
-              <FiShare2 size={20} />
+          <div className="rounded-2xl bg-white border border-slate-200 p-6 space-y-3 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1D4ED8] flex items-center justify-center">
+              <FiShare2 size={18} />
             </div>
-            <h3 className="text-lg font-bold text-white">
-              1. Share Your MentorHub Link
+            <h3 className="text-base font-bold text-slate-900">
+              1. Share Your Link
             </h3>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              Click <strong className="text-slate-200">Share on WhatsApp</strong>{" "}
-              or copy your personal referral URL and send it to friends preparing
-              for tech roles.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Send your link to classmates preparing for internships or campus
+              placements.
             </p>
           </div>
 
-          <div className="rounded-2xl bg-[#11192C] border border-slate-800 p-6 space-y-3">
-            <div className="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center font-bold">
-              <FiUsers size={20} />
+          <div className="rounded-2xl bg-white border border-slate-200 p-6 space-y-3 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <FiUsers size={18} />
             </div>
-            <h3 className="text-lg font-bold text-white">
-              2. Friend Books a 1:1 Session
+            <h3 className="text-base font-bold text-slate-900">
+              2. Friend Books a Session
             </h3>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              Your friend signs up on MentorHub via your link and books their
-              first 1:1 mentorship or mock interview session.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              They sign up using your link and complete their first 1:1 mentor
+              booking.
             </p>
           </div>
 
-          <div className="rounded-2xl bg-[#11192C] border border-slate-800 p-6 space-y-3">
-            <div className="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-bold">
-              <FiAward size={20} />
+          <div className="rounded-2xl bg-white border border-slate-200 p-6 space-y-3 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <FiAward size={18} />
             </div>
-            <h3 className="text-lg font-bold text-white">
-              3. Unlock Voucher Rewards
+            <h3 className="text-base font-bold text-slate-900">
+              3. Unlock Rewards
             </h3>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              Once their session is completed, your Amazon Gift Voucher and
-              bonus mentorship credits unlock automatically.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Once their session completes, your voucher and bonus credits
+              unlock.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Reward Tiers Section */}
-      <section ref={tiersRef} className="px-4 sm:px-6 lg:px-8 pb-24">
+      {/* Reward Tiers */}
+      <section ref={tiersRef} className="px-4 sm:px-6 lg:px-8 pb-20">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-10 space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+          <div className="text-center mb-8 space-y-1.5">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950">
               Referral Reward Tiers
             </h2>
-            <p className="text-sm text-slate-400">
-              The more friends you invite to MentorHub, the higher your
-              milestone payout.
+            <p className="text-sm text-slate-600">
+              The more friends you invite, the higher your milestone payout.
             </p>
           </div>
 
@@ -315,23 +270,23 @@ const ReferEarn = () => {
             {REWARD_TIERS.map((item) => (
               <div
                 key={item.tier}
-                className={`rounded-2xl p-6 border flex flex-col justify-between space-y-5 ${
+                className={`rounded-2xl p-6 border flex flex-col justify-between space-y-5 bg-white shadow-sm ${
                   item.highlight
-                    ? "bg-gradient-to-b from-[#1A243D] to-[#11192C] border-[#FF7A1A]/60 shadow-xl shadow-orange-500/10"
-                    : "bg-[#11192C] border-slate-800"
+                    ? "border-2 border-[#1D4ED8] shadow-md"
+                    : "border-slate-200"
                 }`}
               >
                 <div className="space-y-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#FF7A1A]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">
                     {item.tier}
                   </span>
-                  <h3 className="text-2xl font-extrabold text-white">
+                  <h3 className="text-2xl font-extrabold text-slate-950">
                     {item.reward}
                   </h3>
-                  <p className="text-xs font-semibold text-slate-300">
+                  <p className="text-xs font-semibold text-slate-600">
                     {item.referrals}
                   </p>
-                  <p className="text-sm text-slate-400 pt-2 leading-relaxed">
+                  <p className="text-sm text-slate-600 pt-2 leading-relaxed">
                     {item.perks}
                   </p>
                 </div>
@@ -339,7 +294,7 @@ const ReferEarn = () => {
                 <button
                   type="button"
                   onClick={handleWhatsAppShare}
-                  className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-white/5 hover:bg-[#25D366] hover:text-slate-950 text-white border border-slate-700 hover:border-[#25D366] transition-all flex items-center justify-center gap-2"
+                  className="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[#1D4ED8] hover:bg-[#1E40AF] text-white transition-colors flex items-center justify-center gap-2"
                 >
                   <FaWhatsapp size={15} />
                   <span>Invite via WhatsApp</span>
@@ -350,9 +305,9 @@ const ReferEarn = () => {
         </div>
       </section>
 
-      <footer className="mt-auto border-t border-slate-800 bg-[#080D19]">
+      <div className="mt-auto">
         <Footer />
-      </footer>
+      </div>
     </div>
   );
 };

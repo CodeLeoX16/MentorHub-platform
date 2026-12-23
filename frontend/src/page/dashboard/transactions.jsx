@@ -9,14 +9,15 @@ import { Button } from "antd";
 import toast from "react-hot-toast";
 
 const TransactionsPage = () => {
+  const user = useUserStore((state) => state.user);
+
   const handleDownload = async () => {
     try {
-      const res = await transactionApi.exportCsv();
-      const blob = new Blob([res.data], { type: "text/csv" });
+      const blob = await transactionApi.exportCsv();
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;   
-      a.download = `transactions_${new Date().toISOString()}.csv`;
+      a.href = url;
+      a.download = `transactions_${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -30,20 +31,28 @@ const TransactionsPage = () => {
 
   return (
     <Dashboard>
-      <div className="p-6">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-semibold">Transactions</h2>
+      <div className="p-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm space-y-3">
+        <div className="flex items-center justify-between">
           <div>
-            {useUserStore().user?.role === "admin" ? (
-              <Button type="primary" onClick={handleDownload}>
-                Download CSV
-              </Button>
-            ) : (
-              <span className="text-sm text-gray-500">Admin only</span>
-            )}
+            <h2 className="text-2xl font-bold text-slate-900">Transactions</h2>
+            <p className="text-sm text-slate-500 mt-0.5">
+              Export confirmed booking and platform ledger entries as CSV.
+            </p>
           </div>
+          {user?.role === "admin" ? (
+            <Button
+              type="primary"
+              className="!bg-[#1D4ED8] hover:!bg-[#1E40AF]"
+              onClick={handleDownload}
+            >
+              Download CSV
+            </Button>
+          ) : (
+            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+              Admin only
+            </span>
+          )}
         </div>
-        <p className="text-sm text-gray-500">Admins can download all transactions as CSV.</p>
       </div>
     </Dashboard>
   );
