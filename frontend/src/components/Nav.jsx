@@ -121,9 +121,9 @@ export const Nav = () => {
       ref={navRef}
       className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 text-slate-800 transition-all"
     >
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 flex-nowrap min-w-0">
         {/* Left: Logo + Primary Navigation */}
-        <div className="flex items-center gap-3 xl:gap-5 min-w-0">
+        <div className="flex items-center gap-2.5 xl:gap-4 min-w-0 flex-1">
           <NavLink to="/" className="inline-flex items-center shrink-0 group">
             <img
               className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
@@ -132,12 +132,12 @@ export const Nav = () => {
             />
           </NavLink>
 
-          <nav className="hidden xl:flex items-center gap-0.5 xl:gap-1.5 text-[13px] xl:text-[13.5px] font-semibold text-slate-700">
+          <nav className="hidden xl:flex items-center gap-1 text-[13px] font-semibold text-slate-700 min-w-0">
             <NavLink
               to="/"
               end
               className={({ isActive }) =>
-                `inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full transition-colors whitespace-nowrap shrink-0 ${
+                `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap shrink-0 ${
                   isActive
                     ? "bg-blue-50 text-[#1D4ED8]"
                     : "text-slate-700 hover:bg-slate-100 hover:text-slate-950"
@@ -152,7 +152,7 @@ export const Nav = () => {
               <button
                 type="button"
                 onClick={() => toggleDropdown("free")}
-                className="flex items-center gap-1 px-2.5 xl:px-3 py-1.5 rounded-lg hover:text-slate-950 hover:bg-slate-100 transition-colors whitespace-nowrap"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg hover:text-slate-950 hover:bg-slate-100 transition-colors whitespace-nowrap"
               >
                 <span>Free Guidance</span>
                 <FiChevronDown
@@ -214,7 +214,7 @@ export const Nav = () => {
               <button
                 type="button"
                 onClick={() => toggleDropdown("mentors")}
-                className="flex items-center gap-1 px-2.5 xl:px-3 py-1.5 rounded-lg hover:text-slate-950 hover:bg-slate-100 transition-colors whitespace-nowrap"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg hover:text-slate-950 hover:bg-slate-100 transition-colors whitespace-nowrap"
               >
                 <span>For Mentors</span>
                 <FiChevronDown
@@ -251,18 +251,18 @@ export const Nav = () => {
             <NavLink
               to="/refer-earn"
               aria-label="Refer & Earn"
-              className="flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700 hover:text-slate-950 transition-colors whitespace-nowrap shrink-0"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700 hover:text-slate-950 transition-colors whitespace-nowrap shrink-0"
             >
               <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-blue-50 text-[#1D4ED8]">
                 <HiGift size={15} />
               </span>
-              <span className="hidden xl:inline">Refer &amp; Earn</span>
+              <span className="hidden 2xl:inline">Refer &amp; Earn</span>
             </NavLink>
           </nav>
         </div>
 
-        {/* Right: Search + Bell + Login/Account (never shrinks over nav) */}
-        <div className="hidden xl:flex items-center gap-2.5 shrink-0">
+        {/* Right: Search + Bell + Login/Account */}
+        <div className="hidden xl:flex items-center gap-2 shrink-0">
           <form onSubmit={handleSearchSubmit} className="relative shrink-0">
             <FiSearch
               size={15}
@@ -273,7 +273,9 @@ export const Nav = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search mentors..."
-              className="w-40 xl:w-52 2xl:w-60 h-9 pl-9 pr-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-[#1D4ED8] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-all"
+              className={`${
+                user ? "w-40 2xl:w-52" : "w-48 2xl:w-60"
+              } h-9 pl-9 pr-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-[#1D4ED8] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-all`}
             />
           </form>
 
