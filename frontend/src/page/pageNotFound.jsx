@@ -12,7 +12,7 @@ const PageNotFound = () => {
   return (
     <Layout>
       <div className="flex flex-col items-center justify-center min-h-[70vh] px-4 text-center">
-        <div className="max-w-md w-full p-8 bg-white border border-slate-200 rounded-3xl shadow-sm space-y-6">
+        <div className="max-w-md w-full p-6 sm:p-8 bg-white border border-slate-200 rounded-3xl shadow-sm space-y-6">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-50 text-[#1D4ED8] mx-auto">
             <HiExclamationTriangle size={32} />
           </div>

@@ -6,7 +6,7 @@ import { FaPhone, FaEdit } from "react-icons/fa";
 
 const ServiceCard = ({ service, onEdit, onToggleActive }) => {
   return (
-    <div className="group relative bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-blue-200 transition-all duration-200 flex flex-col justify-between">
+    <div className="group relative bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-blue-200 transition-all duration-200 flex flex-col justify-between">
       <div className="flex flex-col gap-3 mb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3 min-w-0">
           <div className="p-2.5 rounded-xl bg-blue-50 text-[#1D4ED8] shrink-0">
@@ -35,12 +35,12 @@ const ServiceCard = ({ service, onEdit, onToggleActive }) => {
         {service?.description || "No description provided for this service."}
       </p>
 
-      <div className="flex items-center justify-between px-4 py-3 mb-4 bg-slate-50 border border-slate-100 rounded-xl text-sm font-semibold text-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-3 sm:px-4 mb-4 bg-slate-50 border border-slate-100 rounded-xl text-sm font-semibold text-slate-800">
         <div className="flex items-center gap-1.5">
           <span className="text-xs font-normal text-slate-500">Price:</span>
           <span className="text-[#1D4ED8] font-bold">₹{service?.price || 0}</span>
         </div>
-        <div className="h-4 w-px bg-slate-200" />
+        <div className="hidden h-4 w-px bg-slate-200 sm:block" />
         <div className="flex items-center gap-1.5">
           <span className="text-xs font-normal text-slate-500">Duration:</span>
           <span>{service?.duration || 0} mins</span>

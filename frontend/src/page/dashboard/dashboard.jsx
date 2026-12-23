@@ -26,7 +26,7 @@ const Dashboard = ({ children }) => {
         {/* Sidebar for desktop / slide-over drawer for mobile */}
         <aside
           aria-label="Dashboard navigation"
-          className={`fixed inset-y-0 left-0 z-40 w-72 max-w-[85vw] bg-white border-r border-slate-200/80 shadow-lg transform transition-transform duration-200 ease-out lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:shadow-none lg:translate-x-0 ${
+          className={`fixed bottom-0 left-0 top-16 z-40 w-72 max-w-[85vw] bg-white border-r border-slate-200/80 shadow-lg transform transition-transform duration-200 ease-out lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:shadow-none lg:translate-x-0 ${
             mobileOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >

@@ -79,7 +79,7 @@ const AllMentors = () => {
 
   return (
     <Layout>
-      <div className="max-w-7xl px-4 sm:px-6 lg:px-8 py-10 mx-auto space-y-8">
+      <div className="max-w-7xl py-8 sm:py-10 mx-auto space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1D4ED8] bg-blue-50 border border-blue-100 px-3 py-1 rounded-full">
             <HiOutlineUserGroup className="text-sm" /> Verified Directory

@@ -127,7 +127,7 @@ const Booking = () => {
 
   return (
     <Layout>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-6xl mx-auto py-6 sm:py-8">
         {/* Back Navigation Bar */}
         <div className="mb-6">
           <button
@@ -143,7 +143,7 @@ const Booking = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           {/* Left Column: Service Details Summary Card */}
           <div className="md:col-span-4">
-            <div className="bg-gradient-to-br from-[#002B8A] via-[#0F172A] to-[#1D4ED8] text-white rounded-3xl p-6 sm:p-8 shadow-lg border border-white/10 space-y-6 sticky top-24">
+            <div className="bg-gradient-to-br from-[#002B8A] via-[#0F172A] to-[#1D4ED8] text-white rounded-3xl p-5 sm:p-8 shadow-lg border border-white/10 space-y-6 md:sticky md:top-24">
               <div className="space-y-2">
                 <span className="inline-block text-xs font-bold uppercase tracking-wider text-blue-100 bg-white/15 px-3 py-1 rounded-md border border-white/15">
                   Selected Service
@@ -193,7 +193,7 @@ const Booking = () => {
 
           {/* Right Column: Date & Slot Selection Panel */}
           <div className="md:col-span-8">
-            <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-sm space-y-8">
+            <div className="bg-white border border-slate-200/90 rounded-3xl p-4 sm:p-8 shadow-sm space-y-8">
               {/* Step 1: Select Date */}
               <div className="space-y-4">
                 <div className="flex items-center gap-2.5">

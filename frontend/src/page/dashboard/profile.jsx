@@ -123,7 +123,7 @@ const Profile = () => {
             </div>
           </div>
 
-          <div className="p-6 sm:p-8 space-y-7 bg-white border border-slate-200/90 shadow-sm rounded-2xl">
+          <div className="p-4 sm:p-8 space-y-7 bg-white border border-slate-200/90 shadow-sm rounded-2xl">
             <Spin spinning={loading}>
               <div className="flex justify-center">
                 <Avatar
@@ -215,6 +215,7 @@ const Profile = () => {
           <Modal
             title="Edit Profile"
             open={isEditing}
+            width="min(520px, calc(100vw - 32px))"
             onCancel={() => setIsEditing(false)}
             footer={null}
             destroyOnClose

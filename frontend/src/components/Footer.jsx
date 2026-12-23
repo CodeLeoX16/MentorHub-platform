@@ -206,7 +206,7 @@ const Footer = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Subscribe to our newsletter"
                   aria-label="Subscribe to our newsletter"
-                  className="w-full bg-transparent text-xs sm:text-sm text-white placeholder:text-blue-100/80 focus:outline-none"
+                  className="w-full min-w-0 bg-transparent text-xs sm:text-sm text-white placeholder:text-blue-100/80 focus:outline-none"
                 />
                 <button
                   type="submit"

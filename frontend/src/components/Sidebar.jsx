@@ -29,7 +29,7 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside className="flex flex-col w-full max-w-xs min-h-screen px-5 py-8 overflow-y-auto bg-white border-r border-slate-200/80">
+    <aside className="flex flex-col w-full max-w-xs min-h-[calc(100vh-4rem)] px-5 py-8 overflow-y-auto bg-white border-r border-slate-200/80 lg:min-h-screen">
       <div className="flex flex-col items-center text-center pb-6 border-b border-slate-100">
         <div className="relative mb-3">
           <img

@@ -95,8 +95,8 @@ const Services = () => {
 
   return (
     <Dashboard>
-      <div className="p-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm">
-        <div className="flex items-center justify-between mb-6">
+      <div className="p-4 sm:p-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-2xl font-bold text-slate-900">Your Services</h2>
             <p className="text-sm text-slate-500 mt-0.5">
@@ -105,7 +105,7 @@ const Services = () => {
           </div>
 
           <Button
-            className="!rounded-lg !bg-[#1D4ED8] hover:!bg-[#1E40AF]"
+            className="!w-full !rounded-lg !bg-[#1D4ED8] hover:!bg-[#1E40AF] sm:!w-auto"
             type="primary"
             onClick={() => {
               setEditingService(null);

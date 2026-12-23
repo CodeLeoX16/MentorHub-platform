@@ -151,6 +151,7 @@ const Booking = () => {
               <Table
                 columns={columns}
                 dataSource={filteredBookings}
+                scroll={{ x: true }}
                 pagination={{ pageSize: 5 }}
                 rowKey={(record) => record._id}
                 locale={{

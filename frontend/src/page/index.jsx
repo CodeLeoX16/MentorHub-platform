@@ -417,7 +417,7 @@ const Home = () => {
       </section>
 
       {/* About Section */}
-      <section id="about-section" className="py-20 bg-white border-y border-slate-200/80">
+      <section id="about-section" className="py-12 bg-white border-y border-slate-200/80 sm:py-20">
         <div className="max-w-6xl px-6 mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="relative order-2 lg:order-1">
@@ -474,7 +474,7 @@ const Home = () => {
       </section>
 
       {/* Capabilities / Features Section */}
-      <section className="py-20 bg-[#F8FAFC]">
+      <section className="py-12 bg-[#F8FAFC] sm:py-20">
         <div className="max-w-6xl px-6 mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
             <div className="inline-block text-xs font-bold uppercase tracking-wider text-[#1D4ED8] bg-blue-50 border border-blue-100 px-3 py-1 rounded-full">
@@ -520,7 +520,7 @@ const Home = () => {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-20 bg-white border-y border-slate-200/80">
+      <section className="py-12 bg-white border-y border-slate-200/80 sm:py-20">
         <div className="max-w-6xl px-6 mx-auto">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-8">
@@ -564,7 +564,7 @@ const Home = () => {
 <div className="lg:col-span-5 relative">
   <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200">
     <img
-      className="object-cover object-top w-full h-[460px] lg:h-[540px]"
+      className="object-cover object-top w-full h-[360px] sm:h-[460px] lg:h-[540px]"
       src={processBanner}
       alt="Mentor reviewing code and career roadmap with a student"
     />
@@ -584,7 +584,7 @@ const Home = () => {
       </section>
 
       {/* Categories / Directory Section */}
-      <section className="py-20 bg-[#F8FAFC]">
+      <section className="py-12 bg-[#F8FAFC] sm:py-20">
         <div className="max-w-6xl px-6 mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div className="space-y-3 max-w-2xl">
@@ -636,9 +636,9 @@ const Home = () => {
       </section>
 
       {/* Top Mentors Section */}
-      <section className="py-20 bg-white border-t border-slate-200/80">
+      <section className="py-12 bg-white border-t border-slate-200/80 sm:py-20">
         <div className="max-w-6xl px-6 mx-auto">
-          <div className="flex items-end justify-between mb-8">
+          <div className="mb-8 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
               Meet Our Mentors
             </h2>
@@ -654,7 +654,7 @@ const Home = () => {
       </section>
 
       {/* Pricing Section */}
-      <section className="py-20 bg-[#0F172A] text-white relative overflow-hidden">
+      <section className="relative overflow-hidden bg-[#0F172A] py-12 text-white sm:py-20">
         <div className="max-w-6xl px-6 mx-auto relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
@@ -739,7 +739,7 @@ const Home = () => {
       </section>
 
       {/* FAQ Section */}
-      <section id="faq-section" className="py-20 bg-white">
+      <section id="faq-section" className="bg-white py-12 sm:py-20">
         <div className="max-w-3xl px-6 mx-auto">
           <div className="text-center mb-12 space-y-3">
             <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">

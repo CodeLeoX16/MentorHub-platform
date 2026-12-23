@@ -82,13 +82,13 @@ const ReferEarn = () => {
       <Nav />
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-[#EEF4FF] via-[#F8FAFC] to-[#E6EEFF] border-b border-slate-200/70 pt-14 pb-16 px-4 sm:px-6 lg:px-8">
+      <section className="bg-gradient-to-br from-[#EEF4FF] via-[#F8FAFC] to-[#E6EEFF] border-b border-slate-200/70 pt-10 pb-12 px-4 sm:px-6 lg:px-8 sm:pt-14 sm:pb-16">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-blue-100 text-xs font-semibold text-[#1D4ED8]">
               <HiGift size={14} /> Referral Program
             </span>
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-950 leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-950 leading-[1.12]">
               Refer Friends.{" "}
               <span className="text-[#1D4ED8]">Earn Big Rewards.</span>
             </h1>
@@ -151,7 +151,7 @@ const ReferEarn = () => {
 
       {/* Referral Link Box */}
       <section ref={referBoxRef} className="px-4 sm:px-6 lg:px-8 py-14">
-        <div className="max-w-4xl mx-auto rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+        <div className="max-w-4xl mx-auto rounded-2xl bg-white border border-slate-200 p-4 sm:p-8 shadow-sm space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900">

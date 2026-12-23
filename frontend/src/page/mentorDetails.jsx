@@ -86,7 +86,7 @@ const MentorDetails = () => {
 
   return (
     <Layout>
-      <div className="max-w-7xl px-4 sm:px-6 lg:px-8 py-6 mx-auto space-y-6">
+      <div className="max-w-7xl py-6 mx-auto space-y-6">
         <div>
           <button
             type="button"
@@ -100,7 +100,7 @@ const MentorDetails = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Mentor Profile Card */}
-          <aside className="lg:col-span-4 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-6 lg:sticky lg:top-24">
+          <aside className="lg:col-span-4 bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-8 shadow-sm space-y-6 lg:sticky lg:top-24">
             {mentorLoading ? (
               <div className="flex items-center justify-center py-20">
                 <Spin size="large" />
@@ -201,8 +201,8 @@ const MentorDetails = () => {
           </aside>
 
           {/* Right Column: Services & Booking */}
-          <section className="lg:col-span-8 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+          <section className="lg:col-span-8 bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-8 shadow-sm space-y-6">
+            <div className="flex flex-col items-start justify-between gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-center">
               <div>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-950 tracking-tight">
                   Book a Session

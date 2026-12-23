@@ -113,7 +113,7 @@ const Payment = () => {
     <Dashboard>
       <div className="space-y-6">
         {/* Header Card */}
-        <div className="p-6 bg-white border border-slate-200/90 rounded-2xl shadow-sm space-y-5">
+        <div className="p-4 sm:p-6 bg-white border border-slate-200/90 rounded-2xl shadow-sm space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#1D4ED8] flex items-center justify-center border border-blue-100 shrink-0">
@@ -173,7 +173,7 @@ const Payment = () => {
         </div>
 
         {/* Table Card */}
-        <div className="p-6 bg-white border border-slate-200/90 rounded-2xl shadow-sm">
+        <div className="p-4 sm:p-6 bg-white border border-slate-200/90 rounded-2xl shadow-sm">
           {loading ? (
             <div className="flex justify-center py-12">
               <Spin size="large" />

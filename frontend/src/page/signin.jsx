@@ -71,7 +71,7 @@ const SignIn = () => {
       </div>
 
       {/* Modal Overlay */}
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-4 sm:p-6 overflow-y-auto">
+      <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/50 p-4 backdrop-blur-[2px] sm:items-center sm:p-6">
         <OtpVerificationModal
           email={otpEmail}
           isOpen={isOtpOpen}

@@ -31,8 +31,8 @@ const TransactionsPage = () => {
 
   return (
     <Dashboard>
-      <div className="p-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm space-y-3">
-        <div className="flex items-center justify-between">
+      <div className="p-4 sm:p-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm space-y-3">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-2xl font-bold text-slate-900">Transactions</h2>
             <p className="text-sm text-slate-500 mt-0.5">

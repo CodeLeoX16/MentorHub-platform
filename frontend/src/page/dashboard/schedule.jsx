@@ -168,7 +168,7 @@ const Schedule = () => {
     <Dashboard>
       <div className="space-y-6">
         {/* Header Card */}
-        <div className="p-6 bg-white border border-slate-200/90 rounded-2xl shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="p-4 sm:p-6 bg-white border border-slate-200/90 rounded-2xl shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#1D4ED8] border border-blue-100 flex items-center justify-center shrink-0">
               <HiCalendarDays size={22} />
@@ -236,7 +236,7 @@ const Schedule = () => {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <TimePicker.RangePicker
                       format="HH:mm"
                       minuteStep={15}

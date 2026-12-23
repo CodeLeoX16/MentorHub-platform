@@ -109,8 +109,8 @@ const OtpVerificationModal = ({ email, isOpen, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] px-4">
-      <div className="relative w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl border border-slate-200 space-y-6">
+    <div className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-slate-950/60 px-4 py-4 backdrop-blur-[2px] sm:items-center">
+      <div className="relative my-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl space-y-6 sm:p-7">
         <button
           onClick={onClose}
           type="button"
@@ -134,7 +134,7 @@ const OtpVerificationModal = ({ email, isOpen, onClose }) => {
         </div>
 
         <form onSubmit={handleVerify} className="space-y-5">
-          <div className="flex justify-center gap-2.5" onPaste={handlePaste}>
+          <div className="flex justify-center gap-1.5 sm:gap-2.5" onPaste={handlePaste}>
             {otpDigits.map((digit, index) => (
               <input
                 key={index}
@@ -145,7 +145,7 @@ const OtpVerificationModal = ({ email, isOpen, onClose }) => {
                 value={digit}
                 onChange={(e) => handleChange(index, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(index, e)}
-                className="h-12 w-11 rounded-xl border border-slate-300 text-center text-lg font-bold text-slate-900 shadow-sm focus:border-[#1D4ED8] focus:outline-none focus:ring-4 focus:ring-[#1D4ED8]/20"
+                className="h-11 w-8 rounded-xl border border-slate-300 text-center text-lg font-bold text-slate-900 shadow-sm focus:border-[#1D4ED8] focus:outline-none focus:ring-4 focus:ring-[#1D4ED8]/20 sm:h-12 sm:w-11"
               />
             ))}
           </div>

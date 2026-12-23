@@ -132,7 +132,7 @@ export const Nav = () => {
             />
           </NavLink>
 
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 text-[13px] xl:text-[13.5px] font-semibold text-slate-700">
+          <nav className="hidden xl:flex items-center gap-0.5 xl:gap-1.5 text-[13px] xl:text-[13.5px] font-semibold text-slate-700">
             <NavLink
               to="/"
               end
@@ -262,7 +262,7 @@ export const Nav = () => {
         </div>
 
         {/* Right: Search + Bell + Login/Account (never shrinks over nav) */}
-        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+        <div className="hidden xl:flex items-center gap-2.5 shrink-0">
           <form onSubmit={handleSearchSubmit} className="relative shrink-0">
             <FiSearch
               size={15}
@@ -325,7 +325,7 @@ export const Nav = () => {
         </div>
 
         {/* Mobile Hamburger Toggle */}
-        <div className="flex items-center lg:hidden shrink-0">
+        <div className="flex items-center xl:hidden shrink-0">
           <button
             aria-label="Toggle navigation"
             className="p-2 text-slate-700 hover:text-slate-950 rounded-lg bg-slate-100 border border-slate-200 transition-colors"
@@ -338,7 +338,7 @@ export const Nav = () => {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden px-4 pb-5 pt-3 bg-white border-t border-slate-200 space-y-4">
+        <div className="xl:hidden px-4 pb-5 pt-3 bg-white border-t border-slate-200 space-y-4">
           <form onSubmit={handleSearchSubmit} className="relative">
             <FiSearch
               size={15}

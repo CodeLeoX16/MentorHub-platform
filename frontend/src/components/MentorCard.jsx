@@ -46,7 +46,7 @@ const MentorCard = ({ mentor }) => {
         </div>
       </div>
 
-      <div className="p-5 flex flex-col flex-grow justify-between space-y-4">
+      <div className="p-4 sm:p-5 flex flex-col flex-grow justify-between space-y-4">
         <div className="space-y-1.5">
           <h3 className="text-lg font-bold text-slate-900 tracking-tight truncate group-hover:text-[#1D4ED8] transition-colors">
             {mentor?.name || "Verified Mentor"}

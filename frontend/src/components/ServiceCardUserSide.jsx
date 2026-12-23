@@ -30,7 +30,7 @@ const ServiceCardUserSide = ({ service, username }) => {
       tabIndex={0}
       onClick={onCardClick}
       onKeyDown={onKeyDown}
-      className="group relative bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-blue-300 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+      className="group relative bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-6 shadow-sm hover:shadow-md hover:border-blue-300 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
     >
       <div className="space-y-4">
         {/* Service Title & Optional Description */}

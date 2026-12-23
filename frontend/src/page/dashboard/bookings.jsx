@@ -98,7 +98,7 @@ const Booking = () => {
 
   return (
     <Dashboard>
-      <div className="p-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm space-y-4">
+      <div className="p-4 sm:p-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-2xl font-bold text-slate-900">Your Bookings</h2>
           <div className="flex gap-2">
@@ -127,6 +127,7 @@ const Booking = () => {
           <Table
             columns={columns}
             dataSource={filteredBookings}
+            scroll={{ x: true }}
             pagination={{ pageSize: 6 }}
             rowKey={(record) => record._id}
           />

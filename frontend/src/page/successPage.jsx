@@ -16,14 +16,14 @@ const SuccessPage = () => {
 
   return (
     <Layout>
-      <div className="flex items-center justify-center min-h-[70vh] px-4 text-center">
-        <div className="max-w-md w-full p-8 sm:p-10 bg-white border border-slate-200 rounded-3xl shadow-sm space-y-6">
+      <div className="flex items-center justify-center min-h-[70vh] text-center">
+        <div className="max-w-md w-full p-6 sm:p-10 bg-white border border-slate-200 rounded-3xl shadow-sm space-y-6">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-50 text-emerald-600 mx-auto border border-emerald-100">
             <HiCheckCircle size={40} />
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-3xl font-extrabold text-slate-950 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
               Booking Confirmed
             </h1>
             <p className="text-sm font-semibold text-[#1D4ED8]">
